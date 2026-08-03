@@ -27,6 +27,7 @@ https://gis.wcc.govt.nz/arcgis/rest/services/DistrictPlanProposed/DistrictPlanPr
 - Geometry: `esriGeometryPolygon`
 - Max records per request: `2000`
 - Layer type: `Feature Layer`
+- Features: `2`
 
 ## Use it
 

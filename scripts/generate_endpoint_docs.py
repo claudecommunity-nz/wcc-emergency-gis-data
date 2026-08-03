@@ -251,6 +251,7 @@ def page(record, probe, resolved, count, extra=None):
 
 def index(records, probes, counts):
     lines = ["# Dataset endpoints", "",
+             "**[Explore these interactively →](https://claudecommunity-nz.github.io/wcc-emergency-gis-data/)**", "",
              "One page per dataset. Ids are stable — use them with `wcc_gis`.", "",
              "```python", "import wcc_gis",
              "wcc_gis.search('flood')                 # find one",

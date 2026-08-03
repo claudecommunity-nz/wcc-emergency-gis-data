@@ -1,5 +1,7 @@
 # Wellington emergency management GIS data
 
+### 🔎 **[Explore the datasets →](https://claudecommunity-nz.github.io/wcc-emergency-gis-data/)**
+
 The public GIS datasets Wellington City Council Emergency Management shared for
 the Impact Lab hackathon — catalogued, checked, and made queryable in about a
 minute.
@@ -19,9 +21,12 @@ rainfall telemetry that wasn't in the original spreadsheet.
 
 ## Start here
 
-**Browse it** → open [`site/`](site/) in a browser (or the published GitHub Pages
-link). Search the catalogue, see what each dataset returns, and run a real query
-against any of it — no key, no signup, no backend.
+**Browse it** → **https://claudecommunity-nz.github.io/wcc-emergency-gis-data/**
+
+Search the catalogue, see what each dataset returns, and run a real query against
+any of it — no key, no signup, no backend. There's a *Check all endpoints* button
+that tests every service live from your browser. (Runs locally too: `cd site &&
+python3 -m http.server`.)
 
 **Query it** → copy [`wcc_gis.py`](wcc_gis.py) and [`catalogue.json`](catalogue.json)
 into your project. One file, standard library only, nothing to install.
@@ -183,9 +188,14 @@ and re-run the last three. Don't edit `catalogue.json`; it's generated.
 
 ## Publishing the explorer
 
-`site/` is static and deploys through `.github/workflows/pages.yml`. Enable it
-once under **Settings → Pages → Source: GitHub Actions**, and set the repository
-URL in `site/index.html` (it ships with a `REPLACE-ME` placeholder).
+Live at **https://claudecommunity-nz.github.io/wcc-emergency-gis-data/**
+
+`site/` is static and deploys through `.github/workflows/pages.yml` on any push
+that touches `site/`. The workflow enables Pages itself, so a fork works without
+visiting Settings.
+
+`site/catalogue.json` is generated — run `python3 scripts/build_site_data.py`
+and commit the result before pushing, or the deployed page will lag the data.
 
 Every council host sends permissive CORS headers, which is why the page can query
 them directly with no proxy.

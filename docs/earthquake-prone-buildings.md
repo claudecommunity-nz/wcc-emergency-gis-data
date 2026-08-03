@@ -27,7 +27,6 @@ https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/MBIE_EPB_WCC_
 - Verification: returned real layer metadata
 - Max records per request: `1000`
 - Layer type: `Feature Layer`
-- Features: `480`
 
 ## Child layers
 
