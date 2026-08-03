@@ -78,15 +78,25 @@ async function hilltopLatest(site, measurement) {
   const points = [...xml.querySelectorAll("E")];
   const last = points[points.length - 1];
   if (!last) throw new Error("no readings");
-  return { value: parseFloat(last.querySelector("I1").textContent),
-           time: last.querySelector("T").textContent };
+
+  // TimeInterval is "the last N records", NOT a time filter. A decommissioned
+  // gauge answers happily with a reading from years ago, so a response is not
+  // the same as a current response — check the timestamp before calling it live.
+  const time = last.querySelector("T").textContent;
+  const ageHours = (Date.now() - new Date(time).getTime()) / 3.6e6;
+  return {
+    value: parseFloat(last.querySelector("I1").textContent),
+    time,
+    stale: !(ageHours < 12),
+    ageHours,
+  };
 }
 
 async function loadGauges() {
   const wanted = [
     { site: "Hutt River at Taita Gorge", measurement: "Flow", label: "Hutt R · Taita Gorge", unit: "m³/s" },
     { site: "Hutt River at Kaitoke", measurement: "Flow", label: "Hutt R · Kaitoke", unit: "m³/s" },
-    { site: "Karori Stream at Duthie Street", measurement: "Rainfall", label: "Karori · rainfall", unit: "mm" },
+    { site: "Akatarawa River at Cemetery", measurement: "Flow", label: "Akatarawa R · Cemetery", unit: "m³/s" },
   ];
   const strip = $("#gauges");
   strip.innerHTML = "";
@@ -105,8 +115,16 @@ async function loadGauges() {
     const slot = cells[i].querySelector(".gauge-value");
     try {
       const r = await hilltopLatest(w.site, w.measurement);
-      slot.innerHTML = `${r.value.toLocaleString()}<span class="unit">${w.unit}</span>`;
-      if (!latest || r.time > latest) latest = r.time;
+      if (r.stale) {
+        // Show it, but never dressed up as a current reading.
+        cells[i].classList.add("stale");
+        slot.innerHTML = `${r.value.toLocaleString()}<span class="unit">${w.unit}</span>`;
+        cells[i].querySelector(".gauge-label").textContent =
+          `${w.label} · last reported ${r.time.slice(0, 10)}`;
+      } else {
+        slot.innerHTML = `${r.value.toLocaleString()}<span class="unit">${w.unit}</span>`;
+        if (!latest || r.time > latest) latest = r.time;
+      }
     } catch {
       slot.textContent = "—";
       cells[i].querySelector(".gauge-label").textContent = w.label + " · unavailable";
@@ -115,7 +133,8 @@ async function loadGauges() {
   }));
   stamp.classList.remove("pending");
   stamp.querySelector(".gauge-value").innerHTML = latest
-    ? `${esc(latest.replace("T", " ").slice(0, 16))}<span class="unit">NZST</span>` : "—";
+    ? `${esc(latest.replace("T", " ").slice(0, 16))}<span class="unit">NZST</span>`
+    : `<span class="unit">no current readings</span>`;
 }
 
 /* ------------------------------------------------------------------ index */

@@ -129,6 +129,9 @@ h1 {
 }
 .gauge-value .unit { font-size: 11px; color: var(--ink-3); margin-left: 3px; }
 .gauge.pending .gauge-value { color: var(--ink-3); }
+/* A reading that is real but old — shown, never presented as live. */
+.gauge.stale .gauge-value { color: var(--ink-3); text-decoration: line-through; }
+.gauge.stale .gauge-label { color: var(--dead); }
 .gauge.pending .gauge-value::after { content: "▊"; animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
