@@ -94,9 +94,9 @@ async function hilltopLatest(site, measurement) {
 
 async function loadGauges() {
   const wanted = [
-    { site: "Hutt River at Taita Gorge", measurement: "Flow", label: "Hutt R · Taita Gorge", unit: "m³/s" },
-    { site: "Hutt River at Kaitoke", measurement: "Flow", label: "Hutt R · Kaitoke", unit: "m³/s" },
-    { site: "Akatarawa River at Cemetery", measurement: "Flow", label: "Akatarawa R · Cemetery", unit: "m³/s" },
+    { site: "Hutt River at Taita Gorge", measurement: "Flow", label: "Taita Gorge", unit: "m³/s" },
+    { site: "Hutt River at Kaitoke", measurement: "Flow", label: "Kaitoke", unit: "m³/s" },
+    { site: "Akatarawa River at Cemetery", measurement: "Flow", label: "Akatarawa", unit: "m³/s" },
   ];
   const strip = $("#gauges");
   strip.innerHTML = "";
@@ -107,7 +107,7 @@ async function loadGauges() {
     return cell;
   });
   const stamp = el("div", "gauge pending");
-  stamp.append(el("span", "gauge-label", "fetched by this page"), el("span", "gauge-value"));
+  stamp.append(el("span", "gauge-label", "fetched just now"), el("span", "gauge-value"));
   strip.append(stamp);
 
   let latest = null;
