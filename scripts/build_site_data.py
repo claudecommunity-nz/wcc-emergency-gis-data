@@ -241,6 +241,27 @@ def main():
     }
     (SITE / "catalogue.json").write_text(json.dumps(payload, ensure_ascii=False) + "\n")
 
+    # Write the resolved layer facts back into catalogue.json so wcc_gis can
+    # answer "is this queryable?" offline and correctly. Deriving it from the
+    # spreadsheet's link_type both hid the datasets the endpoint research
+    # rescued and counted rasters as queryable.
+    enrichment = {d["id"]: d for d in out}
+    for record in catalogue["datasets"]:
+        e = enrichment.get(record["id"])
+        if not e:
+            continue
+        record["service_root"] = e["serviceRoot"]
+        record["resolved_layer"] = e["defaultLayer"]
+        record["default_child"] = e["defaultChild"]
+        record["layer_type"] = e["layerType"]
+        record["feature_queryable"] = bool(e["featureQueryable"]) and not e["rasterOnly"]
+        record["raster_only"] = bool(e["rasterOnly"])
+        record["empty_service"] = bool(e["emptyService"])
+    (HERE / "catalogue.json").write_text(
+        json.dumps(catalogue, indent=2, ensure_ascii=False) + "\n")
+    print(f"catalogue.json: merged resolved layer facts into "
+          f"{sum(1 for r in catalogue['datasets'] if r.get('service_root'))} records")
+
     feat = sum(1 for d in out if d["featureQueryable"])
     rast = sum(1 for d in out if d["rasterOnly"])
     print(f"site/catalogue.json: {len(out)} datasets — "

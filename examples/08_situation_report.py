@@ -23,21 +23,15 @@ SLR_TABLE = ("https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services
 
 
 def intersects(dataset, lat, lng, out_fields="*", **kw):
-    collection = wcc_gis.query(dataset, out_fields=out_fields, extra={
-        "geometry": f"{lng},{lat}", "geometryType": "esriGeometryPoint",
-        "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
-    }, **kw)
-    return collection.get("features") or []
+    """Features whose geometry contains this point."""
+    return wcc_gis.query(dataset, out_fields=out_fields,
+                         at=(lat, lng), **kw).get("features") or []
 
 
 def nearby(dataset, lat, lng, metres, out_fields="*"):
     """Everything within a radius — ArcGIS does the buffering server-side."""
-    collection = wcc_gis.query(dataset, out_fields=out_fields, extra={
-        "geometry": f"{lng},{lat}", "geometryType": "esriGeometryPoint",
-        "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
-        "distance": metres, "units": "esriSRUnit_Meter",
-    })
-    return collection.get("features") or []
+    return wcc_gis.query(dataset, out_fields=out_fields,
+                         near=(lat, lng, metres)).get("features") or []
 
 
 def sea_level_rise(vlm_mm_per_year, year=2100, ssp=2, base_year=2020):

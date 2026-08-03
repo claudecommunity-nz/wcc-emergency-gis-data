@@ -1,0 +1,21 @@
+# The SDK itself needs nothing beyond the standard library — this file exists
+# for the build scripts and the test suite.
+
+[project]
+name = "wcc-emergency-gis-data"
+version = "2.0.0"
+description = "Wellington emergency management GIS catalogue, client and explorer"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+# Regenerating the catalogue from the source spreadsheet.
+build = ["openpyxl>=3.1"]
+# Running the test suite.
+test = ["pytest>=7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "network: performs live HTTP requests to council servers (deselect with -m 'not network')",
+]

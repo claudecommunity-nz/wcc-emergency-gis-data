@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """07 — Point-in-polygon: which hazards apply at a given location?
 
-The SDK's `bbox` covers the common case. For anything else — a point, a polygon,
-a buffer — pass ArcGIS parameters straight through with `extra=`. That escape
-hatch is the whole reason the SDK stays small.
+`at=(lat, lng)` asks which features contain a point; `near=(lat, lng, metres)`
+asks what is within a radius. Anything the SDK does not wrap still goes through
+`extra={}`, which is why it can stay small.
 
     python3 examples/07_whats_the_hazard_here.py
 """
@@ -26,13 +26,8 @@ HAZARDS = [
 
 def at_point(dataset, lat, lng, out_fields):
     """Features whose geometry contains this point."""
-    collection = wcc_gis.query(dataset, out_fields=out_fields, extra={
-        "geometry": f"{lng},{lat}",
-        "geometryType": "esriGeometryPoint",
-        "inSR": 4326,
-        "spatialRel": "esriSpatialRelIntersects",
-    })
-    return collection.get("features") or []
+    return wcc_gis.query(dataset, out_fields=out_fields,
+                         at=(lat, lng)).get("features") or []
 
 
 for place, (lat, lng) in PLACES.items():

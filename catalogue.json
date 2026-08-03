@@ -49,7 +49,13 @@
       "service_path": "DistrictPlanProposed/DistrictPlanProposed",
       "server_type": "MapServer",
       "layer_id": 39,
-      "display_name": "Medium Coastal Inundation Hazard (Proposed District Plan)"
+      "display_name": "Medium Coastal Inundation Hazard (Proposed District Plan)",
+      "resolved_layer": 39,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "coastal-inundation-high",
@@ -74,7 +80,13 @@
       "service_path": "DistrictPlanProposed/DistrictPlanProposed",
       "server_type": "MapServer",
       "layer_id": 40,
-      "display_name": "High Coastal Inundation Hazard (Proposed District Plan)"
+      "display_name": "High Coastal Inundation Hazard (Proposed District Plan)",
+      "resolved_layer": 40,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "stream-corridor",
@@ -99,7 +111,13 @@
       "service_path": "DistrictPlanProposed/DistrictPlanProposed",
       "server_type": "MapServer",
       "layer_id": 53,
-      "display_name": "Stream Corridor Flood Zone (Proposed District Plan)"
+      "display_name": "Stream Corridor Flood Zone (Proposed District Plan)",
+      "resolved_layer": 53,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "overland-flowpath",
@@ -126,7 +144,13 @@
       "service_path": "DistrictPlanProposed/DistrictPlanProposed",
       "server_type": "MapServer",
       "layer_id": 51,
-      "display_name": "Overland Flowpath (Proposed District Plan)"
+      "display_name": "Overland Flowpath (Proposed District Plan)",
+      "resolved_layer": 51,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "ponding-areas",
@@ -154,7 +178,13 @@
       "server_type": "MapServer",
       "layer_id": 52,
       "display_name": "Ponding Inundation Area (Proposed District Plan)",
-      "name_note": "Source wrote '(PONDING)' in caps mid-title."
+      "name_note": "Source wrote '(PONDING)' in caps mid-title.",
+      "resolved_layer": 52,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "flood-depths",
@@ -180,7 +210,13 @@
       "server_type": "MapServer",
       "layer_id": null,
       "display_name": "Wellington City Modelled Flood Depths",
-      "name_note": "Source name 'Flood Zones' understates it: the service publishes per-catchment flood depth rasters. Deliberately not naming a return period - the service is WCC100yrCC2025 but the sheet's description says 1yr ARI, and I could not resolve which is right."
+      "name_note": "Source name 'Flood Zones' understates it: the service publishes per-catchment flood depth rasters. Deliberately not naming a return period - the service is WCC100yrCC2025 but the sheet's description says 1yr ARI, and I could not resolve which is right.",
+      "resolved_layer": null,
+      "default_child": 15,
+      "layer_type": null,
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "landslide-features",
@@ -206,7 +242,13 @@
       "server_type": "MapServer",
       "layer_id": 0,
       "display_name": "Landslide Morphology: Geomorphic Features (GNS SLIDE)",
-      "name_note": "'Morphology' alone was meaningless; description says linear geomorphic features."
+      "name_note": "'Morphology' alone was meaningless; description says linear geomorphic features.",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "landslide-process",
@@ -236,7 +278,13 @@
       "server_type": "MapServer",
       "layer_id": 2,
       "display_name": "Landslide Morphology: Geomorphic Process (GNS SLIDE)",
-      "name_note": "Source called this 'Genesis'; description says it describes the type of geomorphological process."
+      "name_note": "Source called this 'Genesis'; description says it describes the type of geomorphological process.",
+      "resolved_layer": 2,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "landslide-materials",
@@ -265,7 +313,13 @@
       "service_path": "Environment/GNSSLIDEMorphologicalData",
       "server_type": "MapServer",
       "layer_id": 3,
-      "display_name": "Landslide Morphology: Interpreted Materials (GNS SLIDE)"
+      "display_name": "Landslide Morphology: Interpreted Materials (GNS SLIDE)",
+      "resolved_layer": 3,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "earthquake-prone-buildings",
@@ -291,7 +345,13 @@
       "server_type": "FeatureServer",
       "layer_id": null,
       "display_name": "Earthquake-Prone Building Locations",
-      "name_note": "Fixes 'Buillding'."
+      "name_note": "Fixes 'Buillding'.",
+      "resolved_layer": 0,
+      "default_child": 0,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "tsunami-evacuation-zones",
@@ -317,7 +377,13 @@
       "server_type": "MapServer",
       "layer_id": 1,
       "display_name": "Tsunami Evacuation Zones (Wellington City)",
-      "name_note": "Scope added - regional-31 is the region-wide equivalent."
+      "name_note": "Scope added - regional-31 is the region-wide equivalent.",
+      "resolved_layer": 1,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "tsunami-hazard-overlay",
@@ -342,7 +408,13 @@
       "service_path": "DistrictPlanProposed/DistrictPlanProposed",
       "server_type": "MapServer",
       "layer_id": 41,
-      "display_name": "Tsunami Hazard Overlay (Proposed District Plan)"
+      "display_name": "Tsunami Hazard Overlay (Proposed District Plan)",
+      "resolved_layer": null,
+      "default_child": 42,
+      "layer_type": null,
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "fault-hazard-overlay",
@@ -369,7 +441,13 @@
       "service_path": "DistrictPlanProposed/DistrictPlanProposed",
       "server_type": "MapServer",
       "layer_id": 45,
-      "display_name": "Fault Hazard Overlays (Proposed District Plan)"
+      "display_name": "Fault Hazard Overlays (Proposed District Plan)",
+      "resolved_layer": null,
+      "default_child": 46,
+      "layer_type": null,
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "liquefaction-overlay",
@@ -396,7 +474,13 @@
       "service_path": "DistrictPlanProposed/DistrictPlanProposed",
       "server_type": "MapServer",
       "layer_id": 54,
-      "display_name": "Liquefaction Hazard Overlay (Proposed District Plan)"
+      "display_name": "Liquefaction Hazard Overlay (Proposed District Plan)",
+      "resolved_layer": 54,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "slope-degrees",
@@ -421,7 +505,13 @@
       "service_path": "Environment/Slope",
       "server_type": "MapServer",
       "layer_id": 0,
-      "display_name": "Slope in Degrees (1 m LiDAR)"
+      "display_name": "Slope in Degrees (1 m LiDAR)",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Raster Layer",
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "slope-over-25",
@@ -447,7 +537,13 @@
       "server_type": "MapServer",
       "layer_id": 0,
       "display_name": "Slope Over 25 Degrees (1 m LiDAR)",
-      "name_note": "Source 'SlopeOver25' was unspaced; the service calls it 'Slope (Over 25 Degrees)'."
+      "name_note": "Source 'SlopeOver25' was unspaced; the service calls it 'Slope (Over 25 Degrees)'.",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Raster Layer",
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "wind-zones",
@@ -472,7 +568,13 @@
       "service_path": "Environment/WindZones",
       "server_type": "MapServer",
       "layer_id": 0,
-      "display_name": "Wind Zones"
+      "display_name": "Wind Zones",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "soil-classification",
@@ -498,7 +600,13 @@
       "server_type": "MapServer",
       "layer_id": 0,
       "display_name": "Soil Classification (Wellington City)",
-      "name_note": "Scope added - regional-33 is the regional equivalent."
+      "name_note": "Scope added - regional-33 is the regional equivalent.",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "transport-sensors",
@@ -523,7 +631,13 @@
       "service_path": "Transportation/Transport_Sensors",
       "server_type": "FeatureServer",
       "layer_id": null,
-      "display_name": "Transport Sensor Cut Lines"
+      "display_name": "Transport Sensor Cut Lines",
+      "resolved_layer": 0,
+      "default_child": 0,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "roads",
@@ -548,7 +662,13 @@
       "service_path": "Transportation/Roads",
       "server_type": "MapServer",
       "layer_id": 4,
-      "display_name": "Road Categories"
+      "display_name": "Road Categories",
+      "resolved_layer": 4,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "footpaths",
@@ -573,7 +693,13 @@
       "service_path": "Transportation/Roads",
       "server_type": "MapServer",
       "layer_id": 2,
-      "display_name": "Footpaths"
+      "display_name": "Footpaths",
+      "resolved_layer": 2,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "parks-tracks",
@@ -598,7 +724,13 @@
       "service_path": "Parks/WCC_Tracks",
       "server_type": "MapServer",
       "layer_id": 0,
-      "display_name": "Parks Tracks"
+      "display_name": "Parks Tracks",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "tree-cover",
@@ -623,7 +755,13 @@
       "service_path": "Parks/TreeCover",
       "server_type": "MapServer",
       "layer_id": 57,
-      "display_name": "Tree Cover"
+      "display_name": "Tree Cover",
+      "resolved_layer": 57,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "sea-level-rise",
@@ -648,7 +786,13 @@
       "service_path": "Hazards/Sea_Level_Rise",
       "server_type": "MapServer",
       "layer_id": null,
-      "display_name": "Sea Level Rise Model Grids (1-5 m above MHWS-10)"
+      "display_name": "Sea Level Rise Model Grids (1-5 m above MHWS-10)",
+      "resolved_layer": null,
+      "default_child": 1,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "storm-surge",
@@ -673,7 +817,13 @@
       "service_path": "Hazards/Storm_Surge",
       "server_type": "MapServer",
       "layer_id": null,
-      "display_name": "Storm Surge Coastal Flooding Susceptibility"
+      "display_name": "Storm Surge Coastal Flooding Susceptibility",
+      "resolved_layer": null,
+      "default_child": 1,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "flood-hazard-areas",
@@ -699,7 +849,13 @@
       "server_type": "MapServer",
       "layer_id": null,
       "display_name": "Flood Hazard Areas (50/100/400-year ARI)",
-      "name_note": "Return periods come from the source description."
+      "name_note": "Return periods come from the source description.",
+      "resolved_layer": null,
+      "default_child": 0,
+      "layer_type": null,
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "flood-exposure-map",
@@ -720,7 +876,14 @@
       "inherited_fields": [],
       "link_type": "arcgis_portal",
       "host": "www.arcgis.com",
-      "display_name": "Regional Flood Exposure Web Map"
+      "display_name": "Regional Flood Exposure Web Map",
+      "service_root": null,
+      "resolved_layer": null,
+      "default_child": null,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "river-levels-viewer",
@@ -741,7 +904,14 @@
       "inherited_fields": [],
       "link_type": "web",
       "host": "mapping.gw.govt.nz",
-      "display_name": "River Levels & Rainfall Viewer"
+      "display_name": "River Levels & Rainfall Viewer",
+      "service_root": "https://mapping.gw.govt.nz/arcgis/rest/services/GW/River_flows_P_2023/MapServer",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "rainfall-observations",
@@ -762,7 +932,14 @@
       "inherited_fields": [],
       "link_type": "web",
       "host": "graphs.gw.govt.nz",
-      "display_name": "Rainfall Observations (Hilltop telemetry)"
+      "display_name": "Rainfall Observations (Hilltop telemetry)",
+      "service_root": "https://mapping.gw.govt.nz/arcgis/rest/services/Rainfall/MapServer",
+      "resolved_layer": 2,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "climate-wind-magnitude",
@@ -787,7 +964,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 0,
-      "display_name": "Climate projection: windy days magnitude (99th percentile daily mean wind, % change)"
+      "display_name": "Climate projection: windy days magnitude (99th percentile daily mean wind, % change)",
+      "resolved_layer": null,
+      "default_child": 1,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-windy-days",
@@ -817,7 +1000,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 9,
-      "display_name": "Climate projection: windy days over 10 m/s (change in days per year)"
+      "display_name": "Climate projection: windy days over 10 m/s (change in days per year)",
+      "resolved_layer": null,
+      "default_child": 10,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-hot-days",
@@ -847,7 +1036,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 81,
-      "display_name": "Climate projection: hot days over 25°C (change in days per year)"
+      "display_name": "Climate projection: hot days over 25°C (change in days per year)",
+      "resolved_layer": null,
+      "default_child": 82,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-cold-nights",
@@ -877,7 +1072,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 90,
-      "display_name": "Climate projection: cold nights (decrease in days per year)"
+      "display_name": "Climate projection: cold nights (decrease in days per year)",
+      "resolved_layer": null,
+      "default_child": 91,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-mean-temp",
@@ -907,7 +1108,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 126,
-      "display_name": "Climate projection: mean temperature (annual change, °C)"
+      "display_name": "Climate projection: mean temperature (annual change, °C)",
+      "resolved_layer": null,
+      "default_child": 127,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-min-temp",
@@ -937,7 +1144,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 135,
-      "display_name": "Climate projection: mean minimum temperature (annual change, °C)"
+      "display_name": "Climate projection: mean minimum temperature (annual change, °C)",
+      "resolved_layer": null,
+      "default_child": 136,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-max-temp",
@@ -967,7 +1180,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 144,
-      "display_name": "Climate projection: mean maximum temperature (annual change, °C)"
+      "display_name": "Climate projection: mean maximum temperature (annual change, °C)",
+      "resolved_layer": null,
+      "default_child": 145,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-diurnal-range",
@@ -997,7 +1216,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 153,
-      "display_name": "Climate projection: diurnal temperature range (annual change, °C)"
+      "display_name": "Climate projection: diurnal temperature range (annual change, °C)",
+      "resolved_layer": null,
+      "default_child": 154,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-ped",
@@ -1027,7 +1252,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 99,
-      "display_name": "Climate projection: potential evapotranspiration deficit (change in mm per year)"
+      "display_name": "Climate projection: potential evapotranspiration deficit (change in mm per year)",
+      "resolved_layer": null,
+      "default_child": 100,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-ped-days",
@@ -1058,7 +1289,13 @@
       "server_type": "MapServer",
       "layer_id": 108,
       "display_name": "Climate projection: PED days over 300 mm (change in days per year)",
-      "name_note": "Fixes 'deficitdays' run together in the source."
+      "name_note": "Fixes 'deficitdays' run together in the source.",
+      "resolved_layer": null,
+      "default_child": 109,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-soil-moisture-deficit",
@@ -1088,7 +1325,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 117,
-      "display_name": "Climate projection: soil moisture deficit days (change in days per year)"
+      "display_name": "Climate projection: soil moisture deficit days (change in days per year)",
+      "resolved_layer": null,
+      "default_child": 118,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-dry-days",
@@ -1118,7 +1361,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 18,
-      "display_name": "Climate projection: dry days under 1 mm (change in days per year)"
+      "display_name": "Climate projection: dry days under 1 mm (change in days per year)",
+      "resolved_layer": null,
+      "default_child": 19,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-wet-days-1mm",
@@ -1148,7 +1397,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 27,
-      "display_name": "Climate projection: wet days over 1 mm (change in days per year)"
+      "display_name": "Climate projection: wet days over 1 mm (change in days per year)",
+      "resolved_layer": null,
+      "default_child": 28,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-wet-days-25mm",
@@ -1178,7 +1433,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 36,
-      "display_name": "Climate projection: wet days over 25 mm (change in days per year)"
+      "display_name": "Climate projection: wet days over 25 mm (change in days per year)",
+      "resolved_layer": null,
+      "default_child": 37,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-total-rainfall",
@@ -1208,7 +1469,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 45,
-      "display_name": "Climate projection: total rainfall (% change per year)"
+      "display_name": "Climate projection: total rainfall (% change per year)",
+      "resolved_layer": null,
+      "default_child": 46,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-daily-rainfall",
@@ -1238,7 +1505,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 54,
-      "display_name": "Climate projection: daily rainfall, 99th percentile (% change)"
+      "display_name": "Climate projection: daily rainfall, 99th percentile (% change)",
+      "resolved_layer": null,
+      "default_child": 55,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-gdd-5c",
@@ -1268,7 +1541,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 63,
-      "display_name": "Climate projection: growing degree days, base 5°C (change in GDD per year)"
+      "display_name": "Climate projection: growing degree days, base 5°C (change in GDD per year)",
+      "resolved_layer": null,
+      "default_child": 64,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-solar-radiation",
@@ -1298,7 +1577,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 171,
-      "display_name": "Climate projection: solar radiation (annual % change)"
+      "display_name": "Climate projection: solar radiation (annual % change)",
+      "resolved_layer": null,
+      "default_child": 172,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-humidity",
@@ -1328,7 +1613,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 180,
-      "display_name": "Climate projection: relative humidity (annual % change)"
+      "display_name": "Climate projection: relative humidity (annual % change)",
+      "resolved_layer": null,
+      "default_child": 181,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-gdd-10c",
@@ -1358,7 +1649,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 72,
-      "display_name": "Climate projection: growing degree days, base 10°C (change in GDD per year)"
+      "display_name": "Climate projection: growing degree days, base 10°C (change in GDD per year)",
+      "resolved_layer": null,
+      "default_child": 73,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "climate-snow-days",
@@ -1388,7 +1685,13 @@
       "service_path": "ClimateChange/Modelled_Climate_Change",
       "server_type": "MapServer",
       "layer_id": 162,
-      "display_name": "Climate projection: snow days (decrease in days per year)"
+      "display_name": "Climate projection: snow days (decrease in days per year)",
+      "resolved_layer": null,
+      "default_child": 163,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": true,
+      "empty_service": false
     },
     {
       "id": "landslide-lines",
@@ -1414,7 +1717,13 @@
       "server_type": "MapServer",
       "layer_id": 21,
       "display_name": "Landslide Lines (GNS QMap 1:250k)",
-      "name_note": "Source name was the bare word 'Landslide'."
+      "name_note": "Source name was the bare word 'Landslide'.",
+      "resolved_layer": 21,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "slope-failure",
@@ -1440,7 +1749,13 @@
       "server_type": "MapServer",
       "layer_id": 11,
       "display_name": "Earthquake-Induced Slope Failure Susceptibility",
-      "name_note": "Source 'Slope failure' omitted that this is the earthquake-induced case."
+      "name_note": "Source 'Slope failure' omitted that this is the earthquake-induced case.",
+      "resolved_layer": 11,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "liquefaction-regional",
@@ -1466,7 +1781,13 @@
       "server_type": "MapServer",
       "layer_id": 10,
       "display_name": "Earthquake Liquefaction Potential (Regional)",
-      "name_note": "Source name was the bare word 'Liquefaction'."
+      "name_note": "Source name was the bare word 'Liquefaction'.",
+      "resolved_layer": 10,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "tsunami-zones-regional",
@@ -1492,7 +1813,13 @@
       "server_type": "MapServer",
       "layer_id": 23,
       "display_name": "Tsunami Evacuation Zones (Wellington Region, 2019)",
-      "name_note": "Source name was the bare word 'Tsunami'; red/orange/yellow zones per the description."
+      "name_note": "Source name was the bare word 'Tsunami'; red/orange/yellow zones per the description.",
+      "resolved_layer": 23,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "active-faults",
@@ -1518,7 +1845,13 @@
       "server_type": "MapServer",
       "layer_id": 0,
       "display_name": "NZ Active Faults (1:250k)",
-      "name_note": "Source name was the bare word 'Fault'; the service calls it '1:250 000 Active Faults'."
+      "name_note": "Source name was the bare word 'Fault'; the service calls it '1:250 000 Active Faults'.",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "soil-classification-regional",
@@ -1538,7 +1871,14 @@
       "link_label": null,
       "inherited_fields": [],
       "link_type": null,
-      "display_name": "Soil Classification (Regional)"
+      "display_name": "Soil Classification (Regional)",
+      "service_root": "https://mapping1.gw.govt.nz/arcgis/rest/services/GW/The_Region_P/MapServer",
+      "resolved_layer": 45,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "riskscape-coastal",
@@ -1559,7 +1899,14 @@
       "inherited_fields": [],
       "link_type": "web",
       "host": "riskscape.org.nz",
-      "display_name": "Coastal Hazard Exposure, Impacts & Risk (RiskScape)"
+      "display_name": "Coastal Hazard Exposure, Impacts & Risk (RiskScape)",
+      "service_root": null,
+      "resolved_layer": null,
+      "default_child": null,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "nz-searise",
@@ -1580,7 +1927,14 @@
       "inherited_fields": [],
       "link_type": "web",
       "host": "searise.takiwa.co",
-      "display_name": "Sea-Level Rise & Vertical Land Movement (NZ SeaRise)"
+      "display_name": "Sea-Level Rise & Vertical Land Movement (NZ SeaRise)",
+      "service_root": null,
+      "resolved_layer": null,
+      "default_child": null,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "beach-exposure",
@@ -1602,7 +1956,14 @@
       "link_type": "arcgis_portal",
       "host": "data-niwa.opendata.arcgis.com",
       "display_name": "NZ Beach Exposure to Wave & Swell Energy",
-      "name_note": "Source called it 'Coastal Explorer to wave and swell energy'; the dataset itself is NZ Beach Exposure."
+      "name_note": "Source called it 'Coastal Explorer to wave and swell energy'; the dataset itself is NZ Beach Exposure.",
+      "service_root": "https://gis.niwa.co.nz/server/rest/services/COAST/NZ_Coastal_classification_Beach_exposure/MapServer",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "coastal-erosion-index",
@@ -1623,7 +1984,14 @@
       "inherited_fields": [],
       "link_type": "arcgis_portal",
       "host": "data-niwa.opendata.arcgis.com",
-      "display_name": "Coastal Sensitivity Index: Erosion"
+      "display_name": "Coastal Sensitivity Index: Erosion",
+      "service_root": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Coastal_Sensitivity_Index_CSI_erosion/FeatureServer",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "coastal-hinterland",
@@ -1644,12 +2012,18 @@
       "inherited_fields": [],
       "link_type": "arcgis_rest",
       "host": "gis.niwa.co.nz",
-      "service_root": "https://gis.niwa.co.nz/server/rest/services/COAST/NZ_Coastal_classification_Hinterland_characterstics/MapServer",
+      "service_root": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Coastal_Sensitivity_Index_CSI_erosion/FeatureServer",
       "service_path": "COAST/NZ_Coastal_classification_Hinterland_characterstics",
       "server_type": "MapServer",
       "layer_id": null,
       "display_name": "NZ Coastal Classification: Hinterland Characteristics",
-      "name_note": "Fixes 'characterstics'."
+      "name_note": "Fixes 'characterstics'.",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "coastal-inundation-index",
@@ -1670,7 +2044,14 @@
       "inherited_fields": [],
       "link_type": "arcgis_portal",
       "host": "data-niwa.opendata.arcgis.com",
-      "display_name": "Coastal Sensitivity Index: Inundation"
+      "display_name": "Coastal Sensitivity Index: Inundation",
+      "service_root": "https://gis.niwa.co.nz/server/rest/services/COAST/Coastal_Sensitivity_Index_Inundation/MapServer",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "coastal-landform",
@@ -1691,7 +2072,14 @@
       "inherited_fields": [],
       "link_type": "arcgis_portal",
       "host": "data-niwa.opendata.arcgis.com",
-      "display_name": "NZ Coastal Classification: Coastal Landform Type"
+      "display_name": "NZ Coastal Classification: Coastal Landform Type",
+      "service_root": "https://gis.niwa.co.nz/server/rest/services/COAST/NZ_Coastal_classification_Coastal_landform_type/MapServer",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "groundwater-monitoring",
@@ -1712,7 +2100,14 @@
       "inherited_fields": [],
       "link_type": "web",
       "host": "data.gns.cri.nz",
-      "display_name": "National Groundwater Monitoring Programme"
+      "display_name": "National Groundwater Monitoring Programme",
+      "service_root": null,
+      "resolved_layer": null,
+      "default_child": null,
+      "layer_type": null,
+      "feature_queryable": false,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "metservice-warnings",
@@ -1738,7 +2133,13 @@
       "server_type": "FeatureServer",
       "layer_id": 0,
       "display_name": "MetService Weather Warnings (CAP)",
-      "name_note": "Source 'Eagle/Metservice Weather CAP feed' led with the vendor; Eagle Technologies stays in prepared_by."
+      "name_note": "Source 'Eagle/Metservice Weather CAP feed' led with the vendor; Eagle Technologies stays in prepared_by.",
+      "resolved_layer": 0,
+      "default_child": null,
+      "layer_type": "Feature Layer",
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "nzta-warnings",
@@ -1764,7 +2165,13 @@
       "server_type": "FeatureServer",
       "layer_id": null,
       "display_name": "NZTA Highway Warnings",
-      "name_note": "Vendor prefix dropped, as above."
+      "name_note": "Vendor prefix dropped, as above.",
+      "resolved_layer": null,
+      "default_child": 0,
+      "layer_type": null,
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     },
     {
       "id": "shaking-layers",
@@ -1789,7 +2196,13 @@
       "service_path": "ShakingLayers/ShakingLayers",
       "server_type": "FeatureServer",
       "layer_id": null,
-      "display_name": "GNS ShakingLayers (Ground Motion)"
+      "display_name": "GNS ShakingLayers (Ground Motion)",
+      "resolved_layer": null,
+      "default_child": 1,
+      "layer_type": null,
+      "feature_queryable": true,
+      "raster_only": false,
+      "empty_service": false
     }
   ]
 }

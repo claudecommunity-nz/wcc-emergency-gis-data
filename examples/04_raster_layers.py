@@ -23,13 +23,9 @@ try:
 except wcc_gis.GisError as err:
     print("Querying a raster:\n ", str(err).replace("\n", "\n  "), "\n")
 
-# The export endpoint takes a bbox and gives you a PNG.
+# image_url() builds the export request for you — no hand-rolled URLs.
 def render(dataset, layer, bbox, name):
-    root = wcc_gis._layer_url(dataset, layer).rsplit("/", 1)[0]
-    west, south, east, north = bbox
-    url = (f"{root}/export?bbox={west},{south},{east},{north}"
-           f"&bboxSR=4326&imageSR=4326&size=900,600&layers=show:{layer}"
-           f"&format=png32&transparent=true&f=image")
+    url = wcc_gis.image_url(dataset, layer=layer, bbox=bbox, size=(900, 600))
     path = OUT / name
     with urllib.request.urlopen(url, timeout=60) as response:
         path.write_bytes(response.read())

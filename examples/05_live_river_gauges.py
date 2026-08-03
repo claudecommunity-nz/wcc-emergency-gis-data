@@ -16,11 +16,11 @@ print(f"{len(sites)} gauges with coordinates\n")
 SITE = "Hutt River at Taita Gorge"
 print(f"{SITE} records: {', '.join(wcc_gis.hilltop_measurements(SITE)[:6])} …\n")
 
-# Ask the server what the units are — they differ per measurement and are not
-# what you would guess (flow is m³/sec, stage is mm).
-units = wcc_gis.hilltop_units(SITE, "Flow")
+# Units travel with the reading, so there is nothing to assume and nothing to
+# look up separately (flow is m³/sec, stage is mm — not what you would guess).
 readings = wcc_gis.hilltop_data(SITE, "Flow", "PT3H")
 latest = readings[-1]
+units = latest["units"]
 print(f"Flow over the last 3 hours — {len(readings)} readings, in {units}")
 print(f"  latest : {latest['value']:,.2f} {units} at {latest['time'].replace('T', ' ')}")
 print(f"  range  : {min(r['value'] for r in readings):,.2f} – "
@@ -35,6 +35,7 @@ if earlier:
     trend = ("rising" if change > 0.01 else "falling" if change < -0.01 else "steady")
     print(f"  trend  : {trend} ({change:+,.3f} {units} over the last half hour)")
 
-print(f"\nUnits come from the server: {wcc_gis.hilltop_units(SITE, 'Stage')} for stage, "
+print(f"\nUnits come from the server, on every reading: "
+      f"{wcc_gis.hilltop_data(SITE, 'Stage', 'PT1H')[-1]['units']} for stage, "
       f"{units} for flow.")
 print("Never assume them — labelling flow as l/s is wrong by a factor of 1000.")
