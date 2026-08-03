@@ -1,0 +1,154 @@
+# tsunami-evacuation-zones — Tsunami Evacuation Zones (Wellington City)
+
+_The spreadsheet calls this **Tsunami Evacuation Zones**. Scope added - regional-31 is the region-wide equivalent._
+
+Tsunami Evacuation Zones for the Wellington City Area.
+
+## Provenance
+
+| | |
+|---|---|
+| Scope | wcc (Wellington City Council) |
+| Theme | Earthquake Hazard data |
+| Prepared for | WCC |
+| Prepared by | GNS Science |
+| Year | — |
+| Coverage | Wellington city |
+| Source row | `23` of the WCC spreadsheet |
+
+## Endpoint
+
+```
+https://gis.wcc.govt.nz/arcgis/rest/services/Environment/TsunamiEvacuationZones/MapServer/1
+```
+
+- Status when probed: live
+- Kind: `arcgis_rest`
+- Verification: returned real layer metadata
+- Native projection: EPSG:2193 (NZTM2000 — request `outSR=4326`)
+- Geometry: `esriGeometryPolygon`
+- Max records per request: `2000`
+- Layer type: `Feature Layer`
+- Features: `19`
+
+## Use it
+
+```python
+import wcc_gis
+
+wcc_gis.info('tsunami-evacuation-zones')                 # fields, geometry, limits
+wcc_gis.count('tsunami-evacuation-zones')                # how many features
+rows = wcc_gis.features('tsunami-evacuation-zones', limit=5)   # WGS84 lat/lng
+gj   = wcc_gis.geojson('tsunami-evacuation-zones', bbox=wcc_gis.WELLINGTON)
+```
+
+Or straight HTTP:
+
+```
+https://gis.wcc.govt.nz/arcgis/rest/services/Environment/TsunamiEvacuationZones/MapServer/1/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5&f=geojson
+```
+
+### Supported query parameters
+
+| Parameter | What it does | Default |
+|---|---|---|
+| `where` | SQL filter on attributes, e.g. `Zone_Class = 1`. Default `1=1` (everything). | `1=1` |
+| `outFields` | Comma-separated field names, or `*` for all. | `*` |
+| `outSR` | **Output spatial reference. Always send `4326`** or you get NZTM metres. | layer's own (2193) |
+| `f` | Response format: `geojson`, `json`, `html`, `pjson`. | `html` |
+| `geometry` | Spatial filter, e.g. `west,south,east,north` with an envelope. | none |
+| `geometryType` | Shape of `geometry`, usually `esriGeometryEnvelope`. | none |
+| `inSR` | Spatial reference of your `geometry` - send `4326` if you pass WGS84. | layer's own |
+| `spatialRel` | How to compare, usually `esriSpatialRelIntersects`. | `esriSpatialRelIntersects` |
+| `resultRecordCount` | Page size. Capped by the layer's `maxRecordCount`. | layer maximum |
+| `resultOffset` | Skip this many records - use with `resultRecordCount` to page. | `0` |
+| `returnCountOnly` | `true` returns just `{"count": N}` - cheap, ask before pulling. | `false` |
+| `returnGeometry` | `false` drops geometry when you only need attributes. | `true` |
+| `orderByFields` | Sort, e.g. `OBJECTID DESC`. | unordered |
+
+## Fields — 14
+
+| Field | Type |
+|---|---|
+| `OBJECTID_1` | OID |
+| `OBJECTID` | Integer |
+| `Zone_Class` | SmallInteger |
+| `Col_Code` | String |
+| `Evac_Zone` | String |
+| `Location` | String |
+| `Info` | String |
+| `Heights` | String |
+| `Shape_Leng` | Double |
+| `LA` | String |
+| `Modelling` | String |
+| `Shape` | Geometry |
+| `Shape.STArea()` | Double |
+| `Shape.STLength()` | Double |
+
+## Example response
+
+Trimmed from the saved sample ([`data/samples/tsunami-evacuation-zones.json`](../data/samples/tsunami-evacuation-zones.json)):
+
+```json
+{
+  "id": 1,
+  "name": "Tsunami Evacuation Zones",
+  "type": "Feature Layer",
+  "geometryType": "esriGeometryPolygon",
+  "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>The regional modelling used an attenuation relationship to model the onshore and upstream runup of tsunami flow to derive the horizontal distances and vertical elevations. The relationship was based on and calibrated wit \u2026",
+  "maxRecordCount": 2000,
+  "currentVersion": 10.91,
+  "copyrightText": "Iain Dawe, Greater Wellington Regional Council; Graham Leonard, Biljana Lukovic, William Power, Xiaoming Wang, Christof Mueller, GNS Science. Copyright Owner: Greater Wellington Regional Council",
+  "extent": {
+    "xmin": 1735034.6568999998,
+    "ymin": 5419270.2366,
+    "xmax": 1762544.4288000008,
+    "ymax": 5459038.196,
+    "spatialReference": {
+      "wkid": 2193,
+      "latestWkid": 2193,
+      "xyTolerance": 0.001,
+      "zTolerance": 2,
+      "mTolerance": 0.001,
+      "falseX": -4020900,
+      "falseY": 1900,
+      "xyUnits": 450445547.3910538,
+      "falseZ": 0,
+      "zUnits": 1,
+      "falseM": -100000,
+      "mUnits": 10000
+    }
+  },
+  "fields": [
+    {
+      "name": "OBJECTID_1",
+      "type": "esriFieldTypeOID"
+    },
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "Zone_Class",
+      "type": "esriFieldTypeSmallInteger"
+    },
+    {
+      "name": "Col_Code",
+      "type": "esriFieldTypeString"
+    },
+    {
+      "name": "Evac_Zone",
+      "type": "esriFieldTypeString"
+    },
+    {
+      "name": "Location",
+      "type": "esriFieldTypeString"
+    },
+    "\u2026 8 more"
+  ]
+}
+```
+
+---
+
+[← all datasets](README.md) · generated by `generate_endpoint_docs.py` — do not edit by hand

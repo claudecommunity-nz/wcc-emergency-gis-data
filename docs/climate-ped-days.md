@@ -1,0 +1,145 @@
+# climate-ped-days — Climate projection: PED days over 300 mm (change in days per year)
+
+_The spreadsheet calls this **Potential evapotranspiration deficitdays over 300mm**. Fixes 'deficitdays' run together in the source._
+
+Potential evapotranspiration deficit (PED) days over 300mm (changes in days per year)
+
+## Provenance
+
+| | |
+|---|---|
+| Scope | regional (Greater Wellington Regional Council) |
+| Theme | Climate Data |
+| Prepared for | GWRC |
+| Prepared by | NIWA |
+| Year | 2017 |
+| Coverage | Wellington Region |
+| Source row | `64` of the WCC spreadsheet |
+| Inherited | prepared_for, year, prepared_by, coverage (blank in the sheet, taken from a sibling layer) |
+
+## Endpoint
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/108
+```
+
+- Status when probed: live
+- Kind: `arcgis_rest`
+- Verification: returned real layer metadata
+- Native projection: EPSG:2193 (NZTM2000 — request `outSR=4326`)
+- **Raster layer — there are no features to query.** Ask the service to draw it instead (see below).
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/export?bbox=174.62,-41.36,174.94,-41.14&bboxSR=4326&imageSR=4326&size=760,470&layers=show:109&format=png32&transparent=true&f=image
+```
+
+## Child layers
+
+This id is a **group layer** (or whole service) and cannot be queried directly — pick a child:
+
+| layer= | Name |
+|---:|---|
+| `109` | PED days over 300mm by 2040 at RCP2.6 |
+| `110` | PED days over 300mm by 2040 at RCP4.5 |
+| `111` | PED days over 300mm by 2040 at RCP6.0 |
+| `112` | PED days over 300mm by 2040 at RCP8.5 |
+| `113` | PED days over 300mm by 2090 at RCP2.6 |
+| `114` | PED days over 300mm by 2090 at RCP4.5 |
+| `115` | PED days over 300mm by 2090 at RCP6.0 |
+| `116` | PED days over 300mm by 2090 at RCP8.5 |
+
+## Use it
+
+```python
+import wcc_gis
+
+wcc_gis.sublayers('climate-ped-days')            # list the children
+rows = wcc_gis.features('climate-ped-days', layer=109, limit=5)
+```
+
+Or straight HTTP:
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/108/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5&f=geojson
+```
+
+### Supported query parameters
+
+| Parameter | What it does | Default |
+|---|---|---|
+| `where` | SQL filter on attributes, e.g. `Zone_Class = 1`. Default `1=1` (everything). | `1=1` |
+| `outFields` | Comma-separated field names, or `*` for all. | `*` |
+| `outSR` | **Output spatial reference. Always send `4326`** or you get NZTM metres. | layer's own (2193) |
+| `f` | Response format: `geojson`, `json`, `html`, `pjson`. | `html` |
+| `geometry` | Spatial filter, e.g. `west,south,east,north` with an envelope. | none |
+| `geometryType` | Shape of `geometry`, usually `esriGeometryEnvelope`. | none |
+| `inSR` | Spatial reference of your `geometry` - send `4326` if you pass WGS84. | layer's own |
+| `spatialRel` | How to compare, usually `esriSpatialRelIntersects`. | `esriSpatialRelIntersects` |
+| `resultRecordCount` | Page size. Capped by the layer's `maxRecordCount`. | layer maximum |
+| `resultOffset` | Skip this many records - use with `resultRecordCount` to page. | `0` |
+| `returnCountOnly` | `true` returns just `{"count": N}` - cheap, ask before pulling. | `false` |
+| `returnGeometry` | `false` drops geometry when you only need attributes. | `true` |
+| `orderByFields` | Sort, e.g. `OBJECTID DESC`. | unordered |
+
+## Example response
+
+Trimmed from the saved sample ([`data/samples/climate-ped-days.json`](../data/samples/climate-ped-days.json)):
+
+```json
+{
+  "id": 108,
+  "name": "Potential evapotranspiration deficit (PED) days over 300mm (changes in days per year)",
+  "type": "Group Layer",
+  "description": "Projected changes in the number of days per year of Potential Evapotranspiration Deficit (PED) accumulation over 300 mm (accumulation over the July-June \u2018hydrologic year\u2019) for the Wellington Region. Fig 5-10, p.139.",
+  "currentVersion": 10.81,
+  "copyrightText": "NIWA",
+  "extent": {
+    "xmin": 1728970.0949979508,
+    "ymin": 5378199.463365944,
+    "xmax": 1879862.3540181334,
+    "ymax": 5521150.024542959,
+    "spatialReference": {
+      "wkid": 2193,
+      "latestWkid": 2193
+    }
+  },
+  "subLayers": [
+    {
+      "id": 109,
+      "name": "PED days over 300mm by 2040 at RCP2.6"
+    },
+    {
+      "id": 110,
+      "name": "PED days over 300mm by 2040 at RCP4.5"
+    },
+    {
+      "id": 111,
+      "name": "PED days over 300mm by 2040 at RCP6.0"
+    },
+    {
+      "id": 112,
+      "name": "PED days over 300mm by 2040 at RCP8.5"
+    },
+    {
+      "id": 113,
+      "name": "PED days over 300mm by 2090 at RCP2.6"
+    },
+    {
+      "id": 114,
+      "name": "PED days over 300mm by 2090 at RCP4.5"
+    },
+    {
+      "id": 115,
+      "name": "PED days over 300mm by 2090 at RCP6.0"
+    },
+    {
+      "id": 116,
+      "name": "PED days over 300mm by 2090 at RCP8.5"
+    }
+  ]
+}
+```
+
+---
+
+[← all datasets](README.md) · generated by `generate_endpoint_docs.py` — do not edit by hand

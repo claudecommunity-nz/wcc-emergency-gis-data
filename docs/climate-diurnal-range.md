@@ -1,0 +1,145 @@
+# climate-diurnal-range — Climate projection: diurnal temperature range (annual change, °C)
+
+_The spreadsheet calls this **Diurnal annual temp range**._
+
+Diurnal annual temp range (annual changes in deg C)
+
+## Provenance
+
+| | |
+|---|---|
+| Scope | regional (Greater Wellington Regional Council) |
+| Theme | Climate Data |
+| Prepared for | GWRC |
+| Prepared by | NIWA |
+| Year | 2017 |
+| Coverage | Wellington Region |
+| Source row | `62` of the WCC spreadsheet |
+| Inherited | prepared_for, year, prepared_by, coverage (blank in the sheet, taken from a sibling layer) |
+
+## Endpoint
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/153
+```
+
+- Status when probed: live
+- Kind: `arcgis_rest`
+- Verification: returned real layer metadata
+- Native projection: EPSG:2193 (NZTM2000 — request `outSR=4326`)
+- **Raster layer — there are no features to query.** Ask the service to draw it instead (see below).
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/export?bbox=174.62,-41.36,174.94,-41.14&bboxSR=4326&imageSR=4326&size=760,470&layers=show:154&format=png32&transparent=true&f=image
+```
+
+## Child layers
+
+This id is a **group layer** (or whole service) and cannot be queried directly — pick a child:
+
+| layer= | Name |
+|---:|---|
+| `154` | Changes in Diurnal Temp Range by 2040 at RCP2.6 |
+| `155` | Changes in Diurnal Temp Range by 2040 at RCP4.5 |
+| `156` | Changes in Diurnal Temp Range by 2040 at RCP6.0 |
+| `157` | Changes in Diurnal Temp Range by 2040 at RCP8.5 |
+| `158` | Changes in Diurnal Temp Range by 2090 at RCP2.6 |
+| `159` | Changes in Diurnal Temp Range by 2090 at RCP4.5 |
+| `160` | Changes in Diurnal Temp Range by 2090 at RCP6.0 |
+| `161` | Changes in Diurnal Temp Range by 2090 at RCP8.5 |
+
+## Use it
+
+```python
+import wcc_gis
+
+wcc_gis.sublayers('climate-diurnal-range')            # list the children
+rows = wcc_gis.features('climate-diurnal-range', layer=154, limit=5)
+```
+
+Or straight HTTP:
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/153/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5&f=geojson
+```
+
+### Supported query parameters
+
+| Parameter | What it does | Default |
+|---|---|---|
+| `where` | SQL filter on attributes, e.g. `Zone_Class = 1`. Default `1=1` (everything). | `1=1` |
+| `outFields` | Comma-separated field names, or `*` for all. | `*` |
+| `outSR` | **Output spatial reference. Always send `4326`** or you get NZTM metres. | layer's own (2193) |
+| `f` | Response format: `geojson`, `json`, `html`, `pjson`. | `html` |
+| `geometry` | Spatial filter, e.g. `west,south,east,north` with an envelope. | none |
+| `geometryType` | Shape of `geometry`, usually `esriGeometryEnvelope`. | none |
+| `inSR` | Spatial reference of your `geometry` - send `4326` if you pass WGS84. | layer's own |
+| `spatialRel` | How to compare, usually `esriSpatialRelIntersects`. | `esriSpatialRelIntersects` |
+| `resultRecordCount` | Page size. Capped by the layer's `maxRecordCount`. | layer maximum |
+| `resultOffset` | Skip this many records - use with `resultRecordCount` to page. | `0` |
+| `returnCountOnly` | `true` returns just `{"count": N}` - cheap, ask before pulling. | `false` |
+| `returnGeometry` | `false` drops geometry when you only need attributes. | `true` |
+| `orderByFields` | Sort, e.g. `OBJECTID DESC`. | unordered |
+
+## Example response
+
+Trimmed from the saved sample ([`data/samples/climate-diurnal-range.json`](../data/samples/climate-diurnal-range.json)):
+
+```json
+{
+  "id": 153,
+  "name": "Diurnal annual temp range (annual changes in deg C)",
+  "type": "Group Layer",
+  "description": "Projected annual and seasonal diurnal temperature range (Tmax minus Tmin) changes at 2040 and 2090. Fig 4-13 onwards.",
+  "currentVersion": 10.81,
+  "copyrightText": "NIWA",
+  "extent": {
+    "xmin": 1728970.0949979508,
+    "ymin": 5378199.463365944,
+    "xmax": 1879862.3540181334,
+    "ymax": 5521150.024542959,
+    "spatialReference": {
+      "wkid": 2193,
+      "latestWkid": 2193
+    }
+  },
+  "subLayers": [
+    {
+      "id": 154,
+      "name": "Changes in Diurnal Temp Range by 2040 at RCP2.6"
+    },
+    {
+      "id": 155,
+      "name": "Changes in Diurnal Temp Range by 2040 at RCP4.5"
+    },
+    {
+      "id": 156,
+      "name": "Changes in Diurnal Temp Range by 2040 at RCP6.0"
+    },
+    {
+      "id": 157,
+      "name": "Changes in Diurnal Temp Range by 2040 at RCP8.5"
+    },
+    {
+      "id": 158,
+      "name": "Changes in Diurnal Temp Range by 2090 at RCP2.6"
+    },
+    {
+      "id": 159,
+      "name": "Changes in Diurnal Temp Range by 2090 at RCP4.5"
+    },
+    {
+      "id": 160,
+      "name": "Changes in Diurnal Temp Range by 2090 at RCP6.0"
+    },
+    {
+      "id": 161,
+      "name": "Changes in Diurnal Temp Range by 2090 at RCP8.5"
+    }
+  ]
+}
+```
+
+---
+
+[← all datasets](README.md) · generated by `generate_endpoint_docs.py` — do not edit by hand

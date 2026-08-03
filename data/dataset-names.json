@@ -1,0 +1,292 @@
+{
+  "_comment": "Identity for each dataset, keyed by the dataset key - the single identifier used everywhere: in the SDK, as the docs filename, as the sample filename. 'source_row' is the row in the WCC spreadsheet that this record came from, and is what the converter matches on. The catalogue keeps the spreadsheet's own wording verbatim in 'name'; 'display_name' is the readable title. Principles: expand abbreviations (PDP = Proposed District Plan), disambiguate subjects appearing at more than one scope, keep the unit for anything expressing a change, fix typos. 'note' appears only where a rename is not self-explanatory.",
+  "names": {
+    "coastal-inundation-medium": {
+      "source_row": 9,
+      "display_name": "Medium Coastal Inundation Hazard (Proposed District Plan)"
+    },
+    "coastal-inundation-high": {
+      "source_row": 10,
+      "display_name": "High Coastal Inundation Hazard (Proposed District Plan)"
+    },
+    "stream-corridor": {
+      "source_row": 13,
+      "display_name": "Stream Corridor Flood Zone (Proposed District Plan)"
+    },
+    "overland-flowpath": {
+      "source_row": 14,
+      "display_name": "Overland Flowpath (Proposed District Plan)"
+    },
+    "ponding-areas": {
+      "source_row": 15,
+      "display_name": "Ponding Inundation Area (Proposed District Plan)",
+      "note": "Source wrote '(PONDING)' in caps mid-title."
+    },
+    "flood-depths": {
+      "source_row": 16,
+      "display_name": "Wellington City Modelled Flood Depths",
+      "note": "Source name 'Flood Zones' understates it: the service publishes per-catchment flood depth rasters. Deliberately not naming a return period - the service is WCC100yrCC2025 but the sheet's description says 1yr ARI, and I could not resolve which is right."
+    },
+    "landslide-features": {
+      "source_row": 18,
+      "display_name": "Landslide Morphology: Geomorphic Features (GNS SLIDE)",
+      "note": "'Morphology' alone was meaningless; description says linear geomorphic features."
+    },
+    "landslide-process": {
+      "source_row": 19,
+      "display_name": "Landslide Morphology: Geomorphic Process (GNS SLIDE)",
+      "note": "Source called this 'Genesis'; description says it describes the type of geomorphological process."
+    },
+    "landslide-materials": {
+      "source_row": 20,
+      "display_name": "Landslide Morphology: Interpreted Materials (GNS SLIDE)"
+    },
+    "earthquake-prone-buildings": {
+      "source_row": 22,
+      "display_name": "Earthquake-Prone Building Locations",
+      "note": "Fixes 'Buillding'."
+    },
+    "tsunami-evacuation-zones": {
+      "source_row": 23,
+      "display_name": "Tsunami Evacuation Zones (Wellington City)",
+      "note": "Scope added - regional-31 is the region-wide equivalent."
+    },
+    "tsunami-hazard-overlay": {
+      "source_row": 24,
+      "display_name": "Tsunami Hazard Overlay (Proposed District Plan)"
+    },
+    "fault-hazard-overlay": {
+      "source_row": 25,
+      "display_name": "Fault Hazard Overlays (Proposed District Plan)"
+    },
+    "liquefaction-overlay": {
+      "source_row": 26,
+      "display_name": "Liquefaction Hazard Overlay (Proposed District Plan)"
+    },
+    "slope-degrees": {
+      "source_row": 29,
+      "display_name": "Slope in Degrees (1 m LiDAR)"
+    },
+    "slope-over-25": {
+      "source_row": 30,
+      "display_name": "Slope Over 25 Degrees (1 m LiDAR)",
+      "note": "Source 'SlopeOver25' was unspaced; the service calls it 'Slope (Over 25 Degrees)'."
+    },
+    "wind-zones": {
+      "source_row": 31,
+      "display_name": "Wind Zones"
+    },
+    "soil-classification": {
+      "source_row": 32,
+      "display_name": "Soil Classification (Wellington City)",
+      "note": "Scope added - regional-33 is the regional equivalent."
+    },
+    "transport-sensors": {
+      "source_row": 33,
+      "display_name": "Transport Sensor Cut Lines"
+    },
+    "roads": {
+      "source_row": 34,
+      "display_name": "Road Categories"
+    },
+    "footpaths": {
+      "source_row": 35,
+      "display_name": "Footpaths"
+    },
+    "parks-tracks": {
+      "source_row": 36,
+      "display_name": "Parks Tracks"
+    },
+    "tree-cover": {
+      "source_row": 37,
+      "display_name": "Tree Cover"
+    },
+    "sea-level-rise": {
+      "source_row": 46,
+      "display_name": "Sea Level Rise Model Grids (1-5 m above MHWS-10)"
+    },
+    "storm-surge": {
+      "source_row": 48,
+      "display_name": "Storm Surge Coastal Flooding Susceptibility"
+    },
+    "flood-hazard-areas": {
+      "source_row": 50,
+      "display_name": "Flood Hazard Areas (50/100/400-year ARI)",
+      "note": "Return periods come from the source description."
+    },
+    "flood-exposure-map": {
+      "source_row": 51,
+      "display_name": "Regional Flood Exposure Web Map"
+    },
+    "river-levels-viewer": {
+      "source_row": 52,
+      "display_name": "River Levels & Rainfall Viewer"
+    },
+    "rainfall-observations": {
+      "source_row": 53,
+      "display_name": "Rainfall Observations (Hilltop telemetry)"
+    },
+    "climate-wind-magnitude": {
+      "source_row": 55,
+      "display_name": "Climate projection: windy days magnitude (99th percentile daily mean wind, % change)"
+    },
+    "climate-windy-days": {
+      "source_row": 56,
+      "display_name": "Climate projection: windy days over 10 m/s (change in days per year)"
+    },
+    "climate-hot-days": {
+      "source_row": 57,
+      "display_name": "Climate projection: hot days over 25°C (change in days per year)"
+    },
+    "climate-cold-nights": {
+      "source_row": 58,
+      "display_name": "Climate projection: cold nights (decrease in days per year)"
+    },
+    "climate-mean-temp": {
+      "source_row": 59,
+      "display_name": "Climate projection: mean temperature (annual change, °C)"
+    },
+    "climate-min-temp": {
+      "source_row": 60,
+      "display_name": "Climate projection: mean minimum temperature (annual change, °C)"
+    },
+    "climate-max-temp": {
+      "source_row": 61,
+      "display_name": "Climate projection: mean maximum temperature (annual change, °C)"
+    },
+    "climate-diurnal-range": {
+      "source_row": 62,
+      "display_name": "Climate projection: diurnal temperature range (annual change, °C)"
+    },
+    "climate-ped": {
+      "source_row": 63,
+      "display_name": "Climate projection: potential evapotranspiration deficit (change in mm per year)"
+    },
+    "climate-ped-days": {
+      "source_row": 64,
+      "display_name": "Climate projection: PED days over 300 mm (change in days per year)",
+      "note": "Fixes 'deficitdays' run together in the source."
+    },
+    "climate-soil-moisture-deficit": {
+      "source_row": 65,
+      "display_name": "Climate projection: soil moisture deficit days (change in days per year)"
+    },
+    "climate-dry-days": {
+      "source_row": 66,
+      "display_name": "Climate projection: dry days under 1 mm (change in days per year)"
+    },
+    "climate-wet-days-1mm": {
+      "source_row": 67,
+      "display_name": "Climate projection: wet days over 1 mm (change in days per year)"
+    },
+    "climate-wet-days-25mm": {
+      "source_row": 68,
+      "display_name": "Climate projection: wet days over 25 mm (change in days per year)"
+    },
+    "climate-total-rainfall": {
+      "source_row": 69,
+      "display_name": "Climate projection: total rainfall (% change per year)"
+    },
+    "climate-daily-rainfall": {
+      "source_row": 70,
+      "display_name": "Climate projection: daily rainfall, 99th percentile (% change)"
+    },
+    "climate-gdd-5c": {
+      "source_row": 71,
+      "display_name": "Climate projection: growing degree days, base 5°C (change in GDD per year)"
+    },
+    "climate-solar-radiation": {
+      "source_row": 72,
+      "display_name": "Climate projection: solar radiation (annual % change)"
+    },
+    "climate-humidity": {
+      "source_row": 73,
+      "display_name": "Climate projection: relative humidity (annual % change)"
+    },
+    "climate-gdd-10c": {
+      "source_row": 74,
+      "display_name": "Climate projection: growing degree days, base 10°C (change in GDD per year)"
+    },
+    "climate-snow-days": {
+      "source_row": 75,
+      "display_name": "Climate projection: snow days (decrease in days per year)"
+    },
+    "landslide-lines": {
+      "source_row": 77,
+      "display_name": "Landslide Lines (GNS QMap 1:250k)",
+      "note": "Source name was the bare word 'Landslide'."
+    },
+    "slope-failure": {
+      "source_row": 78,
+      "display_name": "Earthquake-Induced Slope Failure Susceptibility",
+      "note": "Source 'Slope failure' omitted that this is the earthquake-induced case."
+    },
+    "liquefaction-regional": {
+      "source_row": 80,
+      "display_name": "Earthquake Liquefaction Potential (Regional)",
+      "note": "Source name was the bare word 'Liquefaction'."
+    },
+    "tsunami-zones-regional": {
+      "source_row": 81,
+      "display_name": "Tsunami Evacuation Zones (Wellington Region, 2019)",
+      "note": "Source name was the bare word 'Tsunami'; red/orange/yellow zones per the description."
+    },
+    "active-faults": {
+      "source_row": 82,
+      "display_name": "NZ Active Faults (1:250k)",
+      "note": "Source name was the bare word 'Fault'; the service calls it '1:250 000 Active Faults'."
+    },
+    "soil-classification-regional": {
+      "source_row": 83,
+      "display_name": "Soil Classification (Regional)"
+    },
+    "riskscape-coastal": {
+      "source_row": 88,
+      "display_name": "Coastal Hazard Exposure, Impacts & Risk (RiskScape)"
+    },
+    "nz-searise": {
+      "source_row": 89,
+      "display_name": "Sea-Level Rise & Vertical Land Movement (NZ SeaRise)"
+    },
+    "beach-exposure": {
+      "source_row": 90,
+      "display_name": "NZ Beach Exposure to Wave & Swell Energy",
+      "note": "Source called it 'Coastal Explorer to wave and swell energy'; the dataset itself is NZ Beach Exposure."
+    },
+    "coastal-erosion-index": {
+      "source_row": 91,
+      "display_name": "Coastal Sensitivity Index: Erosion"
+    },
+    "coastal-hinterland": {
+      "source_row": 92,
+      "display_name": "NZ Coastal Classification: Hinterland Characteristics",
+      "note": "Fixes 'characterstics'."
+    },
+    "coastal-inundation-index": {
+      "source_row": 93,
+      "display_name": "Coastal Sensitivity Index: Inundation"
+    },
+    "coastal-landform": {
+      "source_row": 94,
+      "display_name": "NZ Coastal Classification: Coastal Landform Type"
+    },
+    "groundwater-monitoring": {
+      "source_row": 95,
+      "display_name": "National Groundwater Monitoring Programme"
+    },
+    "metservice-warnings": {
+      "source_row": 96,
+      "display_name": "MetService Weather Warnings (CAP)",
+      "note": "Source 'Eagle/Metservice Weather CAP feed' led with the vendor; Eagle Technologies stays in prepared_by."
+    },
+    "nzta-warnings": {
+      "source_row": 97,
+      "display_name": "NZTA Highway Warnings",
+      "note": "Vendor prefix dropped, as above."
+    },
+    "shaking-layers": {
+      "source_row": 98,
+      "display_name": "GNS ShakingLayers (Ground Motion)"
+    }
+  }
+}

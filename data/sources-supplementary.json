@@ -1,0 +1,169 @@
+{
+  "_comment": "Hand-researched additions to the spreadsheet catalogue. Every entry here was verified by request on 2026-08-03. 'replaces' points at a dataset key whose spreadsheet link is an HTML page (or dead); 'extra' entries are live APIs the spreadsheet does not list at all but that matter for emergency response.",
+  "resolved": {
+    "beach-exposure": {
+      "note": "Spreadsheet links the NIWA Hub page. The queryable service behind it:",
+      "endpoint": "https://gis.niwa.co.nz/server/rest/services/COAST/NZ_Coastal_classification_Beach_exposure/MapServer",
+      "layer": 0,
+      "verified": true
+    },
+    "coastal-inundation-index": {
+      "note": "The Hub page is dead - it falls back to NIWA's generic landing page and the Hub search no longer lists the inundation index. The underlying service is still live and published: This layer also carries CSI_cc (the erosion score) alongside CSI_in, and has the same 1811 segments as coastal-erosion-index - the two catalogue rows are one dataset published twice.",
+      "endpoint": "https://gis.niwa.co.nz/server/rest/services/COAST/Coastal_Sensitivity_Index_Inundation/MapServer",
+      "layer": 0,
+      "verified": true,
+      "duplicate_of": "coastal-erosion-index"
+    },
+    "coastal-landform": {
+      "note": "Spreadsheet links the NIWA Hub page. The queryable service behind it:",
+      "endpoint": "https://gis.niwa.co.nz/server/rest/services/COAST/NZ_Coastal_classification_Coastal_landform_type/MapServer",
+      "layer": 0,
+      "verified": true
+    },
+    "coastal-erosion-index": {
+      "note": "The URL on the Hub landing page is an archived, broken on-prem Map Service (publishes zero layers, NaN extent, HTTP 500 on layer 0). The data is published separately as a hosted Feature Service under the NIWA_OpenData org, anonymous and CC-BY-4.0. NOTE: this single layer carries BOTH indices - CSI_cc is the coastal-change/erosion score and CSI_in the inundation score - so it is the same 1811-segment dataset as coastal-inundation-index, published twice. Either endpoint gives you both columns.",
+      "endpoint": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Coastal_Sensitivity_Index_CSI_erosion/FeatureServer",
+      "layer": 0,
+      "broken_url_on_hub_page": "https://gis.niwa.co.nz/server/rest/services/COAST/NZ_Coastal_Sensitivity_Index_Erosion_NZTM/MapServer",
+      "bulk_download": {
+        "geojson": "https://hub.arcgis.com/api/download/v1/items/c894b53b102f4f9db55278f7572ca4f6/geojson?layers=0",
+        "csv": "https://hub.arcgis.com/api/download/v1/items/c894b53b102f4f9db55278f7572ca4f6/csv?layers=0"
+      },
+      "licence": "CC-BY-4.0",
+      "duplicate_of": "coastal-inundation-index",
+      "found_via": "subagent search of the ArcGIS sharing API; independently re-verified 2026-08-03",
+      "verified": true
+    },
+    "flood-exposure-map": {
+      "note": "The ArcGIS webmap item is not publicly shared. Greater Wellington does publish a Regional Flood Exposure Model as a public VECTOR TILE service, but it is TilesOnly — renderable on a map, with no feature query and no attributes you can read. Tiles I sampled over central Wellington came back empty, so coverage looks limited to flood-prone areas. For queryable regional flood extent use flood-hazard-areas.",
+      "endpoint": null,
+      "alternative_catalogue_id": "flood-hazard-areas",
+      "verified": false,
+      "vector_tiles": "https://tiles.arcgis.com/tiles/RS7BXJAO6ksvblJm/arcgis/rest/services/Regional_Flood_Exposure_Model/VectorTileServer"
+    },
+    "river-levels-viewer": {
+      "note": "The spreadsheet links a Web AppBuilder viewer. Its network calls show the real service: gauged flow sites, whose Name field matches Hilltop site names exactly (47/47), so this layer gives you the map pins and Hilltop gives you the readings.",
+      "endpoint": "https://mapping.gw.govt.nz/arcgis/rest/services/GW/River_flows_P_2023/MapServer",
+      "layer": 0,
+      "layers": {
+        "0": "Gauged Flow Sites",
+        "1": "Rivers",
+        "2": "Streams"
+      },
+      "joins_to": "gw_hilltop on the Name field",
+      "found_via": "browser network inspection, 2026-08-03",
+      "verified": true,
+      "coordinate_check": {
+        "method": "Coordinates cross-checked against two independent sources: Hilltop's own published lat/long for the same site names, and Esri's GeometryServer reprojecting the layers' raw NZTM Easting/Northing attributes.",
+        "arcgis_vs_hilltop": "47/47 flow + 2/2 rainfall sites matched by name; median 0.4 m, 46/47 within 10 m",
+        "reprojection_check": "12 sites reprojected independently from NZTM; max disagreement 0.59 m",
+        "outlier": "'Waikanae River at Water Treatment Plant' - ArcGIS and Hilltop disagree by 228 m. Every other site agrees within 10 m, so this looks like one stale record rather than a systemic problem. Prefer the Hilltop coordinate, or treat that gauge's position as approximate.",
+        "checked_on": "2026-08-03"
+      }
+    },
+    "rainfall-observations": {
+      "note": "The spreadsheet links one hard-coded Berhampore graph. The viewer actually loads a Rainfall map service. Layer 1 is time-filtered and is often empty; layer 2 carries the sites reporting rain in the last 6 hours. Names match Hilltop site names exactly, so join on Name for the values.",
+      "endpoint": "https://mapping.gw.govt.nz/arcgis/rest/services/Rainfall/MapServer",
+      "layer": 2,
+      "layers": {
+        "0": "Rainfall sites - no rainfall in last 6 hours",
+        "1": "Rainfall sites - latest readings",
+        "2": "Rainfall sites - last 6 hours total"
+      },
+      "joins_to": "gw_hilltop on the Name field",
+      "found_via": "browser network inspection, 2026-08-03",
+      "verified": true,
+      "coordinate_check": {
+        "method": "Coordinates cross-checked against two independent sources: Hilltop's own published lat/long for the same site names, and Esri's GeometryServer reprojecting the layers' raw NZTM Easting/Northing attributes.",
+        "arcgis_vs_hilltop": "47/47 flow + 2/2 rainfall sites matched by name; median 0.4 m, 46/47 within 10 m",
+        "reprojection_check": "12 sites reprojected independently from NZTM; max disagreement 0.59 m",
+        "outlier": "'Waikanae River at Water Treatment Plant' - ArcGIS and Hilltop disagree by 228 m. Every other site agrees within 10 m, so this looks like one stale record rather than a systemic problem. Prefer the Hilltop coordinate, or treat that gauge's position as approximate.",
+        "checked_on": "2026-08-03"
+      }
+    },
+    "riskscape-coastal": {
+      "note": "This spreadsheet row is a service description, not a dataset - the title is copied from NIWA's consultancy page and the 'PCE, 2022' attribution looks wrong (the PCE coastal work is 2015 and its NIWA exposure annex is a PDF of tables only). RiskScape is software: no public model library, sample data or API, and the RiskScape folder on gis.niwa.co.nz publishes nothing anonymously. The exposure/loss outputs are not published as data anywhere. Use extra.niwa_coastal_flood instead - the national 1% AEP coastal flood hazard layer these overlays are run against, which IS public. Note that is the hazard extent, not the exposure result. Remaining AEP scenarios and flood-depth rasters are sold on NIWA's DataHub storefront.",
+      "endpoint": null,
+      "use_instead": "extra.niwa_coastal_flood",
+      "found_via": "subagent; independently re-verified 2026-08-03",
+      "verified": false
+    },
+    "nz-searise": {
+      "note": "Reachable after all. The Takiwa portal's API is effectively public: POST /api/users/loginAsGuest with an empty body issues a 20-minute guest session to anyone, no credentials, and every endpoint the map uses accepts it. The coastal site layer - 8,173 points at ~2 km spacing, each carrying vertical land movement rate, uncertainty, observation count and quality factor - comes down as one 3.6 MB GeoJSON from two zoom-3 tiles. Per-site projections give p17/p50/p83 sea-level rise in metres at 30 year-steps from 2005 to 2300, across 5 SSP scenarios with and without VLM. There is no bulk CSV or NetCDF anywhere - not on searise.nz, not on CKAN - so this API is the only programmatic route. BETTER ROUTE: NIWA also hosts the projection lookup table openly as an ArcGIS table — SLRprojectionTable_varispacing, 173,760 rows keyed by SSP (1-5), Year (1995-2150), Base_year (1995/2005/2020) and VLM (-9 to +9 mm/yr in 0.1 steps), returning RSLR in metres. Take a site's vertical land movement rate from the coastal sites layer, round to 0.1, and look up its projection — no guest token, no 4.5-hour scrape.",
+      "endpoint": null,
+      "auth": "POST https://searise.takiwa.co/api/users/loginAsGuest (empty body). Returns sessionKey (send as X-Session-Key header) and geotilesToken (send as ?geotilesToken= query param). Both expire after 20 minutes. You must carry the response cookies AND the header - either alone fails.",
+      "sites_geojson": "https://geotiles.takiwa.co/geojson/tiles/sea_rise_national_with_vlm_sites_2024/3/{x}/{y}?options=%7B%22limit%22%3A0%7D&geotilesToken=<token> - the whole country is tiles 3/7/4 and 3/7/5",
+      "projections": "POST /api/dataset/widget/sea-level-rise/data with datasetName geodata_nz_sea_rise_national_projections_and_vlm_readings_dec_2024",
+      "join": "site ids from /api/datasetStructure/readGeodataSiteOptions join 1:1 to the GeoJSON 'name'",
+      "attribution": "NZ SeaRise / Te Tai Pari O Aotearoa (ARC, GNS Science, NIWA), 2024 revision",
+      "gotchas": "Needs a browser User-Agent (Cloudflare 403s the python-urllib default). A full national projection pull is ~140 MB and ~4.5 hours - server-side latency, not improved by parallelism - so CACHE IT, do not fetch live. A Wellington subset of 260 sites takes under 10 minutes. This is an undocumented internal API: be considerate with request rates, and expect it to change without notice.",
+      "found_via": "subagent; independently re-verified 2026-08-03 (guest login + 5,886-feature tile)",
+      "verified": true,
+      "projection_table": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/SLRprojectionTable_varispacing/FeatureServer/0"
+    },
+    "groundwater-monitoring": {
+      "note": "The ArcGIS service the viewer loads is a token-gated copy and is a red herring. The viewer's own public config points at a completely open GeoServer WFS carrying the same layer: 206 monitoring bores nationally, 22 in Greater Wellington, already in WGS84, no key or cookie needed. Measured hydrochemistry is a separate anonymous CSV export (7,828 NGMP sample rows across 47 bores, current to May 2026) - join to the WFS on bore name (WFS 'Name' = CSV 'Feature'). Only 47 of the 206 bores carry public chemistry, 10 of them in Wellington. NGMP is CC BY 4.0, a carve-out from GGW's otherwise restrictive terms; cite DOI 10.21420/9QTA-4884. This is WFS, not ArcGIS REST, so wcc_gis cannot query it - use the URL directly.",
+      "endpoint": null,
+      "wfs": "https://data.gns.cri.nz/webmaps/gns/ggw/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ggw:NationalGroundwaterMonitoringProgramme&outputFormat=application/json",
+      "wfs_supports": "outputFormat=application/json|csv|GML, CQL_FILTER, bbox",
+      "chemistry_csv": "https://ggw.gns.cri.nz/ggwdata/export/exportCrosstabulatedAnalysisResults.csv",
+      "licence": "CC BY 4.0 (NGMP carve-out); DOI 10.21420/9QTA-4884",
+      "token_gated_red_herring": "https://gis.gns.cri.nz/server/rest/services/groundwater/hydrogeology/MapServer",
+      "caveat": "GGW's server-side filtering needs a login, so the CSV is a fixed public extract rather than a query endpoint - filter client-side after download.",
+      "found_via": "subagent; independently re-verified 2026-08-03 (206 features, 22 Wellington)",
+      "verified": true
+    },
+    "soil-classification-regional": {
+      "note": "The spreadsheet had no link at all. Greater Wellington publishes it: 4,719 soil polygons with full New Zealand Soil Classification attributes — NZSC and DOMNZSC codes, series, soil type, survey and phase. Anonymous, and outSR=4326 works. This is better than the Manaaki Whenua LRIS route, which needs an API key.",
+      "endpoint": "https://mapping1.gw.govt.nz/arcgis/rest/services/GW/The_Region_P/MapServer",
+      "layer": 45,
+      "found_via": "GWRC ArcGIS org search, 2026-08-03; verified 4,719 features",
+      "verified": true
+    },
+    "coastal-hinterland": {
+      "note": "The NIWA MapServer for this publishes zero layers. But the hinterland classification is not a separate dataset at all — it is the HINTERLAND column on the Coastal Sensitivity Index service (7 classes: ler, lpdry, lpw, rg, sca, scf, vrpa), across the same 1,811 coastline segments. Query that service and read HINTERLAND alongside SHORE_TYPE, EXPOSURE and FS.",
+      "endpoint": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Coastal_Sensitivity_Index_CSI_erosion/FeatureServer",
+      "layer": 0,
+      "duplicate_of": "coastal-erosion-index",
+      "empty_service": "https://gis.niwa.co.nz/server/rest/services/COAST/NZ_Coastal_classification_Hinterland_characterstics/MapServer",
+      "found_via": "field inspection of the CSI service, 2026-08-03",
+      "verified": true
+    }
+  },
+  "extra": {
+    "gw_hilltop": {
+      "name": "Greater Wellington Hilltop telemetry (river level, flow, rainfall)",
+      "why": "The only genuinely real-time regional feed - 5-minute observations, current to the minute. Not in the spreadsheet, but the most useful thing for a live emergency picture.",
+      "base_url": "https://hilltop.gw.govt.nz/Telemetry.hts",
+      "protocol": "Hilltop XML",
+      "auth": "none",
+      "coordinates": "WGS84 lat/long directly - no reprojection needed",
+      "site_count": 3339,
+      "sites_with_coordinates": 2787,
+      "verified": true,
+      "gotcha": "Spaces in site names must be percent-encoded as %20. A '+' is NOT decoded server-side and returns 'No data for site'.",
+      "requests": {
+        "site_list": "?service=Hilltop&request=SiteList&location=LatLong",
+        "measurements_at_site": "?service=Hilltop&request=MeasurementList&Site=<site>",
+        "data": "?service=Hilltop&request=GetData&Site=<site>&Measurement=Stage&TimeInterval=PT6H"
+      }
+    },
+    "niwa_coastal_flood": {
+      "name": "NZ 1% AEP extreme sea-level flooding (NIWA, Paulik et al. 2023)",
+      "why": "Not in the spreadsheet, and the best coastal-inundation layer available: 192,377 polygons covering 21 sea-level-rise scenarios from 0 to 200 cm in 10 cm steps, filterable by region. This is the national hazard layer that coastal exposure studies are run against.",
+      "endpoint": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/CoastalFloodLayersARI100/FeatureServer/23",
+      "bay_of_plenty_is_separate": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/CoastalFloodLayersARI100_BOP/FeatureServer/25",
+      "auth": "none",
+      "licence": "CC BY-ND 4.0, NIWA 2023. Cite Paulik et al. (2023) doi:10.3389/fenvs.2022.1045743",
+      "fields": {
+        "REGC2023": "region name",
+        "ARI": "return period (100 only)",
+        "SLR": "sea-level rise in cm, 0-200 in 10 cm steps"
+      },
+      "example": "?where=REGC2023='Wellington Region' AND SLR=100&outFields=*&outSR=4326&f=geojson  → 120 polygons",
+      "verified": true,
+      "gotcha": "Do NOT use the Hub bulk download - the national GeoJSON exceeds 2 GB. Always filter with a where clause on SLR/REGC2023 plus a bounding box. Bay of Plenty is excluded from the national service and lives in its own.",
+      "found_via": "subagent; independently re-verified 2026-08-03 (192,377 features, 21 scenarios)"
+    }
+  }
+}

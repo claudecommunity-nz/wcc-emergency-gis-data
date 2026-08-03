@@ -1,0 +1,145 @@
+# climate-snow-days — Climate projection: snow days (decrease in days per year)
+
+_The spreadsheet calls this **Snow Days**._
+
+Snow Days (decrease in days per year)
+
+## Provenance
+
+| | |
+|---|---|
+| Scope | regional (Greater Wellington Regional Council) |
+| Theme | Climate Data |
+| Prepared for | GWRC |
+| Prepared by | NIWA |
+| Year | 2017 |
+| Coverage | Wellington Region |
+| Source row | `75` of the WCC spreadsheet |
+| Inherited | prepared_for, year, prepared_by, coverage (blank in the sheet, taken from a sibling layer) |
+
+## Endpoint
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/162
+```
+
+- Status when probed: live
+- Kind: `arcgis_rest`
+- Verification: returned real layer metadata
+- Native projection: EPSG:2193 (NZTM2000 — request `outSR=4326`)
+- **Raster layer — there are no features to query.** Ask the service to draw it instead (see below).
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/export?bbox=174.62,-41.36,174.94,-41.14&bboxSR=4326&imageSR=4326&size=760,470&layers=show:163&format=png32&transparent=true&f=image
+```
+
+## Child layers
+
+This id is a **group layer** (or whole service) and cannot be queried directly — pick a child:
+
+| layer= | Name |
+|---:|---|
+| `163` | Snow days decrease by 2040 at RCP2.6 |
+| `164` | Snow days decrease by 2040 at RCP4.5 |
+| `165` | Snow days decrease by 2040 at RCP6.0 |
+| `166` | Snow days decrease by 2040 at RCP8.5 |
+| `167` | Snow days decrease by 2090 at RCP2.6 |
+| `168` | Snow days decrease by 2090 at RCP4.5 |
+| `169` | Snow days decrease by 2090 at RCP6.0 |
+| `170` | Snow days decrease by 2090 at RCP8.5 |
+
+## Use it
+
+```python
+import wcc_gis
+
+wcc_gis.sublayers('climate-snow-days')            # list the children
+rows = wcc_gis.features('climate-snow-days', layer=163, limit=5)
+```
+
+Or straight HTTP:
+
+```
+https://mapping1.gw.govt.nz/arcgis/rest/services/ClimateChange/Modelled_Climate_Change/MapServer/162/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5&f=geojson
+```
+
+### Supported query parameters
+
+| Parameter | What it does | Default |
+|---|---|---|
+| `where` | SQL filter on attributes, e.g. `Zone_Class = 1`. Default `1=1` (everything). | `1=1` |
+| `outFields` | Comma-separated field names, or `*` for all. | `*` |
+| `outSR` | **Output spatial reference. Always send `4326`** or you get NZTM metres. | layer's own (2193) |
+| `f` | Response format: `geojson`, `json`, `html`, `pjson`. | `html` |
+| `geometry` | Spatial filter, e.g. `west,south,east,north` with an envelope. | none |
+| `geometryType` | Shape of `geometry`, usually `esriGeometryEnvelope`. | none |
+| `inSR` | Spatial reference of your `geometry` - send `4326` if you pass WGS84. | layer's own |
+| `spatialRel` | How to compare, usually `esriSpatialRelIntersects`. | `esriSpatialRelIntersects` |
+| `resultRecordCount` | Page size. Capped by the layer's `maxRecordCount`. | layer maximum |
+| `resultOffset` | Skip this many records - use with `resultRecordCount` to page. | `0` |
+| `returnCountOnly` | `true` returns just `{"count": N}` - cheap, ask before pulling. | `false` |
+| `returnGeometry` | `false` drops geometry when you only need attributes. | `true` |
+| `orderByFields` | Sort, e.g. `OBJECTID DESC`. | unordered |
+
+## Example response
+
+Trimmed from the saved sample ([`data/samples/climate-snow-days.json`](../data/samples/climate-snow-days.json)):
+
+```json
+{
+  "id": 162,
+  "name": "Snow Days (decrease in days per year)",
+  "type": "Group Layer",
+  "description": "Projected changes in the annual number of \u2018snow days\u2019 (in days per year) at 2040 and 2090, compared to 1986-2005 baseline. Fig 4-36, p.96. \nChanges in snow days have been estimated from the Regional Climate Model output. This was done by counting precipitation days where the mean temperature was bel \u2026",
+  "currentVersion": 10.81,
+  "copyrightText": "NIWA, GWRC",
+  "extent": {
+    "xmin": 1728970.0949979508,
+    "ymin": 5378199.463365944,
+    "xmax": 1879862.3540181334,
+    "ymax": 5521150.024542959,
+    "spatialReference": {
+      "wkid": 2193,
+      "latestWkid": 2193
+    }
+  },
+  "subLayers": [
+    {
+      "id": 163,
+      "name": "Snow days decrease by 2040 at RCP2.6"
+    },
+    {
+      "id": 164,
+      "name": "Snow days decrease by 2040 at RCP4.5"
+    },
+    {
+      "id": 165,
+      "name": "Snow days decrease by 2040 at RCP6.0"
+    },
+    {
+      "id": 166,
+      "name": "Snow days decrease by 2040 at RCP8.5"
+    },
+    {
+      "id": 167,
+      "name": "Snow days decrease by 2090 at RCP2.6"
+    },
+    {
+      "id": 168,
+      "name": "Snow days decrease by 2090 at RCP4.5"
+    },
+    {
+      "id": 169,
+      "name": "Snow days decrease by 2090 at RCP6.0"
+    },
+    {
+      "id": 170,
+      "name": "Snow days decrease by 2090 at RCP8.5"
+    }
+  ]
+}
+```
+
+---
+
+[← all datasets](README.md) · generated by `generate_endpoint_docs.py` — do not edit by hand

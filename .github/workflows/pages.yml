@@ -1,0 +1,46 @@
+name: Deploy dataset explorer to GitHub Pages
+
+# Publishes site/ — a static page with no build step. Enable once under
+# Settings → Pages → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the site data is present and valid
+        run: |
+          python3 -c "
+          import json, sys
+          d = json.load(open('site/catalogue.json'))
+          n = len(d['datasets'])
+          runnable = sum(1 for x in d['datasets'] if x['queryUrl'])
+          print(f'{n} datasets, {runnable} runnable')
+          sys.exit(1) if n < 1 else None
+          "
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

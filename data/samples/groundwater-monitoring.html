@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]> <html class="ie6 ie" lang="en" ng-app="app"> <![endif]-->
+<!--[if IE 7 ]>    <html class="ie7 ie" lang="en" ng-app="app"> <![endif]-->
+<!--[if IE 8 ]>    <html class="ie8 ie" lang="en" ng-app="app"> <![endif]-->
+<!--[if IE 9 ]>    <html class="ie9 ie" lang="en" ng-app="app"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> <html class="" lang="en" ng-app="app"> <!--<![endif]-->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="author" content=" Dan Dooley Phil Scadden,2019; ; Testing regime built by Jaydin MacMullan 2019">
+        <title>GWP 1.0.0</title>
+        <link rel="icon" href="/mapservice/css/images/GNS.ico">
+        <link type="text/css" rel="stylesheet" href="css/theme.css">
+        <link type="text/css" rel="stylesheet" href="/mapservice/css/jsmap.css">
+        <link type="text/css" rel="stylesheet" href="css/style_gw.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">  
+
+        <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBj_MCLMBKMcNvUXelP9pfEmlCsHN_nbX0&libraries=places&callback=Function.prototype&loading=async"></script>
+        <script type="text/javascript" src="js/custom.js"></script>
+        <script type="text/javascript" src="/mapservice/js/coreapp.js?v=4.3.7"></script>
+
+        <!--[if IE]>
+        <style type="text/css">#map-overlay {
+            background: none !important;
+        }</style>
+        <![endif]-->
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <!-- Google Tag Manager -->
+        <script>(function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({'gtm.start':
+                            new Date().getTime(), event: 'gtm.js'});
+                var f = d.getElementsByTagName(s)[0],
+                        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src =
+                        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-N4NLRKD');</script>
+        <!-- End Google Tag Manager -->
+    </head>
+    <body ng-controller="PBEController as pbe">
+        <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4NLRKD"
+                          height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+        <div id="login_overlay" ng-show="pbe.login.show" ng-cloak>
+            <div id="login_box" class='float_container'>
+                <header class='float_header'>User Login: <span class="far fa-times-circle close" ng-click="pbe.login.close()"></span></header>
+                <div id="login_content">
+                    <form ng-submit="pbe.login.run()" method="post">
+                        <!--                     <input type="hidden"
+                                               name="${_csrf.parameterName}"
+                                                value="${_csrf.token}"/> -->
+                        <p>{{pbe.login.message}}:</p>
+                        <br>
+                        <input type="password" placeholder="Password" style="visibility: hidden"> 
+                        <label><strong>Username:</strong><input ng-model="pbe.login.user" type="text" class="form-control" id="username" placeholder="Username" autocomplete="username"></label>
+                        <br>
+                        <label><strong>Password:</strong><input ng-model="pbe.login.pass" type="password" class="form-control" id="password"  autocomplete="current-password" readonly 
+                                                                onfocus="this.removeAttribute('readonly');"></label>
+                        <br>
+                        <button type="submit" class="login_button"><span ng-if="pbe.login.loading == 0">Sign In</span><span ng-if="pbe.login.loading > 0">Logging In...</span></button> 
+                        <br/>
+                        <p class="login_links">                        
+                            GNS users should use existing GNS Online credentials<br/>
+                            <a href="forgotten.html">Forgotten your password?</a><br/>
+                            <a href="register.html">I want to register.</a><Br/>
+                            By logging in, you are agreeing to GNS <a href="/mapservice/Content/Terms_1.html" target="_blank">Terms of Use</a>
+
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div id="menu" class="menus" ng-cloak ng-include="'/mapservice/templates/menu.html'">
+        </div>
+        <div id="disclaimer_overlay" class="mask_overlay" ng-show="pbe.disclaimer.show" ng-cloak>
+            <div class="float_container" style="--float-width:80%; --float-height:600px">
+                <header class='float_header'>Disclaimer</header>
+                <div id="disclaimer_content" >
+                    <iframe ng-src="{{pbe.disclaimer.url}}"></iframe>
+                </div>
+                <footer>
+                    <div>
+                        <span style="float:right">
+                            <b>I accept the terms of this disclaimer &nbsp;</b>
+                            <button id="disclaimerAgreeMenu" ng-click ="pbe.disclaimer.accept()">Agree</button>
+                        </span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <div id="content_outer" ng_cloak ng-include="'/mapservice/templates/content.html'">
+        </div>
+
+        <script type="text/javascript" src="/mapservice/js/mainapp.js?v=4.3.7"></script>
+    </body>
+</html>
