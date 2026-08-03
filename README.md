@@ -45,8 +45,9 @@ wcc_gis.hilltop_sites()                             # 2,787 live river gauges
 wcc_gis.hilltop_data("Hutt River at Taita Gorge", "Flow")  # 5-minute readings
 ```
 
-**Learn it** → [`examples/`](examples/) is eight runnable scripts, simple to
-sophisticated. Start at `01`.
+**Learn it** → [`examples/`](examples/) is nine runnable scripts, simple to
+sophisticated. Start at `01`; `09` is a live terminal situation board you can
+leave running during the event.
 
 **Read about one** → [`docs/`](docs/README.md) has a page per dataset: provenance,
 endpoint, fields with types, supported query parameters, a working URL, and a

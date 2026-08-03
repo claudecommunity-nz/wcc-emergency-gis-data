@@ -17,11 +17,20 @@ python3 examples/01_browse_the_catalogue.py
 | 06 | [`join_gauges_to_the_map`](06_join_gauges_to_the_map.py) | Join two systems on site name: locations from ArcGIS, values from Hilltop. |
 | 07 | [`whats_the_hazard_here`](07_whats_the_hazard_here.py) | Point-in-polygon, using `extra=` to pass ArcGIS parameters straight through. |
 | 08 | [`situation_report`](08_situation_report.py) | Four sources combined into one readable brief. Roughly a module's shape. |
+| 09 | [`live_dashboard`](09_live_dashboard.py) | A terminal situation board: background polling, sparklines, feed health. |
 
-`08` takes arguments:
+`08` takes a location:
 
 ```bash
 python3 examples/08_situation_report.py -41.2924 174.7787 "Te Aro"
+```
+
+`09` runs until Ctrl-C. Leave it on a second screen during the hackathon:
+
+```bash
+python3 examples/09_live_dashboard.py            # river gauges, road events, alerts
+python3 examples/09_live_dashboard.py --fast     # short poll intervals, for a demo
+python3 examples/09_live_dashboard.py --frames 5 # five frames then exit
 ```
 
 Scripts 03 and 04 write into `examples/out/`, which is gitignored.
@@ -36,3 +45,8 @@ Scripts 03 and 04 write into `examples/out/`, which is gitignored.
   thousand if you guess. `05` reads them from the server.
 - **A response is not a current response.** Retired gauges cheerfully return
   readings from 1994. `08` checks the timestamp before trusting one.
+- **Redraw rate is not poll rate.** Nothing in this catalogue changes once a
+  second — gauges report every 5 minutes, road events over minutes, weather
+  alerts over hours. `09` redraws every second so clocks and ages tick, but
+  fetches each source only as often as it actually moves. Polling a council
+  server at 1 Hz gets you identical numbers and an unhappy sysadmin.
