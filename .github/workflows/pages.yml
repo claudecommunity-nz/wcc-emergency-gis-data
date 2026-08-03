@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
+    # site/catalogue.json is generated from these, so republish when they move
+    #   (regenerate locally with scripts/build_site_data.py before pushing)
   workflow_dispatch:
 
 permissions:
@@ -38,7 +40,11 @@ jobs:
           sys.exit(1) if n < 1 else None
           "
 
+      # enablement:true turns Pages on if it is off, so a fresh fork or a first
+      # push does not fail before anyone has visited Settings.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
