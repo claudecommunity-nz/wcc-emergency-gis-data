@@ -247,8 +247,13 @@ function renderRecord() {
     r.append(block(null, note));
   }
 
-  /* what you get back */
-  r.append(block("What comes back", responseShape(d)));
+  // Two columns on a wide screen: the interactive console on the right where
+  // it is visible without scrolling, reference material on the left.
+  const cols = el("div", "record-cols");
+  const main = el("div", "col-main");
+  const side = el("div", "col-side");
+  cols.append(main, side);
+  r.append(cols);
 
   /* layer picker */
   if (d.children.length) {
@@ -264,29 +269,30 @@ function renderRecord() {
       b.addEventListener("click", () => { currentLayer = c.id; renderRecord(); });
       wrap.append(b);
     }
-    r.append(block(d.needsLayerChoice
+    side.append(block(d.needsLayerChoice
       ? `Pick a layer — ${d.children.length} available` : "Layers", wrap));
   }
 
   /* console */
   if (isQueryable(d)) {
-    r.append(block(d.rasterOnly ? "Render this layer" : "Run a query",
-                   d.rasterOnly ? rasterConsole(d) : queryConsole(d)));
+    side.append(block(d.rasterOnly ? "Render this layer" : "Run a query",
+                      d.rasterOnly ? rasterConsole(d) : queryConsole(d)));
   } else if (d.useInstead && !d.access.length) {
     const p = el("p", "desc");
     p.innerHTML = `The data behind this row is published separately — ` +
       `<a href="#${esc(d.useInstead)}">open ${esc(d.useInstead)}</a>.`;
-    r.append(block("Where the data is", p));
+    side.append(block("Where the data is", p));
   } else if (d.access.length) {
-    r.append(block("How to get this data", accessList(d)));
+    side.append(block("How to get this data", accessList(d)));
   } else {
-    r.append(block("Run a query", el("p", "desc", d.emptyService
+    side.append(block("Run a query", el("p", "desc", d.emptyService
       ? "This service is published but contains no layers, so there is nothing to request."
       : "This isn't a queryable service — the note above says where the data actually lives.")));
   }
 
-  /* fields */
-  if (d.fields.length) r.append(block(`Fields — ${d.fields.length}`, fieldTable(d.fields)));
+  /* reference material */
+  main.append(block("What comes back", responseShape(d)));
+  if (d.fields.length) main.append(block(`Fields — ${d.fields.length}`, fieldTable(d.fields)));
 
   /* provenance */
   const facts = el("dl", "facts");
@@ -303,23 +309,23 @@ function renderRecord() {
   fact("Layer type", d.layerType);
   fact("Max per request", d.maxRecordCount);
   fact("Spreadsheet row", d.sourceRow);
-  r.append(block("Provenance", facts));
+  main.append(block("Provenance", facts));
 
   if (d.sheetName && d.sheetName !== d.title) {
     const p = el("p", "desc");
     p.innerHTML = `The spreadsheet calls this <strong>${esc(d.sheetName)}</strong>.` +
       (d.nameNote ? " " + esc(d.nameNote) : "");
-    r.append(block(null, p));
+    main.append(block(null, p));
   }
 
   if (d.serviceRoot || d.sheetUrl) {
     const shownUrl = d.serviceRoot
       ? d.serviceRoot + (activeLayer(d) != null ? "/" + activeLayer(d) : "")
       : d.sheetUrl;
-    r.append(block("Endpoint", el("div", "endpoint", shownUrl)));
+    main.append(block("Endpoint", el("div", "endpoint", shownUrl)));
   }
 
-  r.append(block("Same thing in Python", el("pre", "snippet", pythonFor(d))));
+  main.append(block("Same thing in Python", el("pre", "snippet", pythonFor(d))));
 }
 
 /* Long source descriptions are clamped, with a toggle — the useful ones are
