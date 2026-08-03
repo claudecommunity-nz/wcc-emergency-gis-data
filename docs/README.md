@@ -20,16 +20,16 @@ wcc_gis.features('wcc-11', limit=5)     # pull rows in WGS84
 | [`coastal-inundation-high`](coastal-inundation-high.md) | High Coastal Inundation Hazard (Proposed District Plan) | Coastal Inundation | 2 | live |
 | [`stream-corridor`](stream-corridor.md) | Stream Corridor Flood Zone (Proposed District Plan) | Flood data | 17 | live |
 | [`overland-flowpath`](overland-flowpath.md) | Overland Flowpath (Proposed District Plan) | Flood data | 17 | live |
-| [`ponding-areas`](ponding-areas.md) | Ponding Inundation Area (Proposed District Plan) | Flood data | — | live |
+| [`ponding-areas`](ponding-areas.md) | Ponding Inundation Area (Proposed District Plan) | Flood data | 17 | live |
 | [`flood-depths`](flood-depths.md) | Wellington City Modelled Flood Depths | Flood data | — | live |
 | [`landslide-features`](landslide-features.md) | Landslide Morphology: Geomorphic Features (GNS SLIDE) | Landslides | — | live |
 | [`landslide-process`](landslide-process.md) | Landslide Morphology: Geomorphic Process (GNS SLIDE) | Landslides | — | live |
-| [`landslide-materials`](landslide-materials.md) | Landslide Morphology: Interpreted Materials (GNS SLIDE) | Landslides | — | live |
-| [`earthquake-prone-buildings`](earthquake-prone-buildings.md) | Earthquake-Prone Building Locations | Earthquake Hazard data | — | live |
-| [`tsunami-evacuation-zones`](tsunami-evacuation-zones.md) | Tsunami Evacuation Zones (Wellington City) | Earthquake Hazard data | — | live |
+| [`landslide-materials`](landslide-materials.md) | Landslide Morphology: Interpreted Materials (GNS SLIDE) | Landslides | 9215 | live |
+| [`earthquake-prone-buildings`](earthquake-prone-buildings.md) | Earthquake-Prone Building Locations | Earthquake Hazard data | 480 | live |
+| [`tsunami-evacuation-zones`](tsunami-evacuation-zones.md) | Tsunami Evacuation Zones (Wellington City) | Earthquake Hazard data | 19 | live |
 | [`tsunami-hazard-overlay`](tsunami-hazard-overlay.md) | Tsunami Hazard Overlay (Proposed District Plan) | Earthquake Hazard data | — | live |
 | [`fault-hazard-overlay`](fault-hazard-overlay.md) | Fault Hazard Overlays (Proposed District Plan) | Earthquake Hazard data | — | live |
-| [`liquefaction-overlay`](liquefaction-overlay.md) | Liquefaction Hazard Overlay (Proposed District Plan) | Earthquake Hazard data | — | live |
+| [`liquefaction-overlay`](liquefaction-overlay.md) | Liquefaction Hazard Overlay (Proposed District Plan) | Earthquake Hazard data | 9 | live |
 | [`slope-degrees`](slope-degrees.md) | Slope in Degrees (1 m LiDAR) | Other useful data | — | live |
 | [`slope-over-25`](slope-over-25.md) | Slope Over 25 Degrees (1 m LiDAR) | Other useful data | — | live |
 | [`wind-zones`](wind-zones.md) | Wind Zones | Other useful data | 118 | live |

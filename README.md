@@ -34,16 +34,33 @@ into your project. One file, standard library only, nothing to install.
 ```python
 import wcc_gis
 
-wcc_gis.ids()                                       # every dataset id
-wcc_gis.search("tsunami")                           # find one
+wcc_gis.ids("tsunami")                              # find datasets
 wcc_gis.info("tsunami-evacuation-zones")            # fields, geometry, limits
 wcc_gis.count("tsunami-evacuation-zones")           # 19
-wcc_gis.features("tsunami-evacuation-zones", limit=5)      # rows with lat/lng
+
+# Rows with lat/lng, already WGS84. Read them as dicts or as attributes.
+row = wcc_gis.features("tsunami-evacuation-zones", limit=1)[0]
+row["Zone_Class"], row.lat, row.lng
+
+# Ask spatially: what contains this point, what is within a radius.
+wcc_gis.features("tsunami-evacuation-zones", at=(-41.2790, 174.7804))
+wcc_gis.count("earthquake-prone-buildings", near=(-41.2790, 174.7804, 1000))
 wcc_gis.geojson("footpaths", bbox=wcc_gis.WELLINGTON)      # into MapLibre
 
+# Big layers: one request is capped by the server, so page.
+wcc_gis.all_features("soil-classification-regional")       # all 4,719
+for row in wcc_gis.iter_features("footpaths"):             # streams 8,130
+    ...
+
+wcc_gis.image_url("slope-degrees")                  # rasters draw, not query
 wcc_gis.hilltop_sites()                             # 2,787 live river gauges
-wcc_gis.hilltop_data("Hutt River at Taita Gorge", "Flow")  # 5-minute readings
+wcc_gis.hilltop_data("Hutt River at Taita Gorge", "Flow")[-1]
+# {'time': ..., 'value': 11.48, 'units': 'm³/sec', 'measurement': 'Flow', ...}
 ```
+
+Every result is a dict — hand it to `json.dumps`, geopandas or MapLibre
+unchanged — and also supports attribute access. Readings carry their own units,
+because they differ per measurement and guessing is a 1000× error.
 
 **Learn it** → [`examples/`](examples/) is nine runnable scripts, simple to
 sophisticated. Start at `01`; `09` is a live terminal situation board you can
@@ -69,6 +86,13 @@ which is which, and so is the explorer.
 ---
 
 ## Four things that will bite you
+
+**0. A single query is capped, and the cap is silent at the HTTP level.**
+`footpaths` has 8,130 features; one request returns 2,000. The SDK sets
+`truncated` on every result and gives you `iter_features()` / `all_features()`
+to page properly. If you roll your own, check `exceededTransferLimit` —
+ArcGIS Server puts it at the top level, ArcGIS Online only under `properties`.
+
 
 **1. Everything is NZTM2000, not lat/lng.** These services publish in EPSG:2193 —
 metres, like `1749234, 5427891`. Request them raw and your pins land off Africa.
@@ -180,7 +204,22 @@ python3 scripts/generate_endpoint_docs.py    # all of it    -> docs/
 python3 scripts/verify_catalogue.py          # reconcile catalogue against the spreadsheet
 ```
 
-Run them in that order — each reads the previous one's output.
+Run them in that order — each reads the previous one's output. `build_site_data`
+also writes the resolved layer facts back into `catalogue.json`, which is how
+`wcc_gis` knows offline which datasets are feature-queryable, which are raster,
+and which need a layer picked.
+
+## Tests
+
+```bash
+pip install pytest
+pytest -m "not network"    # 231 offline tests, under a second
+pytest                     # everything, ~2 minutes against live services
+```
+
+479 tests. See [`tests/README.md`](tests/README.md) — they exist because three
+agents independently found 25 defects in the client, several of them silent
+wrong answers, and these pin the fixed behaviour.
 
 Found a better endpoint for something? Add it to `data/sources-supplementary.json`
 and re-run the last three. Don't edit `catalogue.json`; it's generated.
