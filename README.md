@@ -174,6 +174,27 @@ See [`docs/live-telemetry.md`](docs/live-telemetry.md).
   NZTA highway warnings ([`nzta-warnings`](docs/nzta-warnings.md)),
   GNS ShakingLayers ([`shaking-layers`](docs/shaking-layers.md)).
 
+## Additional sources
+
+See [`docs/additional-sources.md`](docs/additional-sources.md) — 60+ further
+feeds verified 2026-08-04, beyond the spreadsheet. Highlights:
+
+- **NEMA's open ArcGIS feeds** — the actual Emergency Mobile Alert broadcast
+  polygons, and national electricity outages across 18 lines companies. No auth.
+- **GeoNet Tilde** — the Wellington Harbour tsunami gauge at 15-second cadence,
+  with a detided series that is a ready-made surge/tsunami detector.
+- **Live lifelines** — Wellington Electricity outages as plain JSON, Wellington
+  Water's 1,509 open fault jobs, Transpower's 5-minute Wellington grid load,
+  Cook Strait ferry and airport status.
+- **Operational Wellington layers** — WREMO's 126 Community Emergency Hubs, WCC's
+  429-segment post-quake road-reopening plan, 45 emergency water tanks.
+- Plus population and building layers, key-gated sources worth one signup
+  (Metlink realtime, LINZ, Stats NZ), the dead ends already ruled out, and the
+  gotchas that will cost other teams an hour.
+
+The strongest of these have structured entries in
+[`data/sources-supplementary.json`](data/sources-supplementary.json) under `extra`.
+
 ---
 
 ## Layout
