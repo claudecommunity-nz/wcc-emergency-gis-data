@@ -198,7 +198,7 @@
       "protocol": "JSON",
       "auth": "none",
       "verified": true,
-      "gotcha": "The domain is welectricity.co.nz — wellingtonelectricity.co.nz does not resolve. A companion route /outages/getlvoutagedata is a property-level GeoJSON layer WEL switches on during major events; poll it, it is the high-resolution feed.",
+      "gotcha": "The domain is welectricity.co.nz — wellingtonelectricity.co.nz does not resolve. A companion route /outages/getlvoutagedata is a property-level GeoJSON layer WEL switches on during major events; poll it, it is the high-resolution feed. Also: the response body is JSON but the server labels it Content-Type: text/html — requests.json() copes, a strict content-type check does not.",
       "found_via": "hackathon research sweep, verified 2026-08-04"
     },
     "wellington_water_faults": {
