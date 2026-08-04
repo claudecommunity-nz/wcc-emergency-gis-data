@@ -39,18 +39,18 @@ Four things worth knowing before anything else:
 
 | Source | Notes | Endpoint |
 |---|---|---|
-| NEMA Emergency Mobile Alert history | 108 records, live + historic (filter on `historic`). The actual cell-broadcast polygons. | `services5.arcgis.com/cJn6oR1QqErYBL5d/…/NZ_CAP_Alerts_(Read_only)/FeatureServer/0` |
-| NEMA national electricity outages | 18 distributors incl. Wellington Electricity; customer counts; near-real-time. | `…cJn6oR1QqErYBL5d/…/electricity_outages_read_only/FeatureServer/0` |
-| NEMA CDEM group boundaries | Which CDEM group is responsible at any point. | `…cJn6oR1QqErYBL5d/…/CDEM_Group_Boundaries/FeatureServer/0` |
-| NEMA national tsunami evacuation zones | National vector tiles, republished 2026-05. Complements the region-only layer here. | `tiles.arcgis.com/tiles/cJn6oR1QqErYBL5d/…/aotearoa_nz_tsunami_evacuation_zones/VectorTileServer` |
-| Community Emergency Hubs (GWRC/WREMO) | 126 hubs. Layers 1–6 of the same service: ambulance, fire, hospitals, medical centres, police. **CC BY-NC-ND 4.0.** Paginate. | `mapping.gw.govt.nz/arcgis/rest/services/GW/Emergencies_P/MapServer/2` |
-| Hubs with activation-guide PDFs | Upper Hutt copy; `Link` field deep-links each hub's guide on getprepared.nz. | `services1.arcgis.com/H0o1MSouS8mlA3T1/…/Community_Emergency_Hubs_in_Wellington/FeatureServer/0` |
-| GWRC live incident areas | Populated during activations — near-empty in peacetime, by design. | `services2.arcgis.com/RS7BXJAO6ksvblJm/…/GWRC_EM_Incident_Areas_Layer_View/FeatureServer/0` |
-| WREMO priority roads / URM buildings | Post-event road reopening priorities; 568 unreinforced-masonry buildings. | same org: `Wairarapa_Priority_1/2/3_Roads_(WREMO)`, `WgtnRegion_EQ_URM_Sts` |
-| FENZ live fires + fire season | Active fires, 2,597 burn permits, season-status polygons. Behind checkitsalright.nz. | `utility.arcgis.com/usrsvcs/servers/b381ba9bdd4046c2b71a6b1a1e39da78/rest/services/FENZ/MapServer` |
-| FENZ fire danger API | Point → nearest fire-weather station + daily rating. Risk payloads empty in winter. | `checkitsalright.nz/api/v1/station/{lng}/{lat}` |
-| FENZ national incident CSVs | 8 years, CAD-sourced, **CC-BY 4.0**. No coordinates — geocode via Suburb + TLA. | data.govt.nz, package `fire-and-emergency-new-zealand-incident-data` |
-| NEMA base-data org (`nzemgeo`) | 460 items: St John stations (224), Coastguard (62), LandSAR (64), surf lifesaving (150), police (339), historic CD declarations 1967–2017 (212), places of worship (2,593), 250 m population grid, Survey123 rapid-building-assessment schemas. | `services.arcgis.com/XTtANUDT8Va4DLwI/…/{SERVICE}/FeatureServer/0` |
+| NEMA Emergency Mobile Alert history | 108 records, live + historic (filter on `historic`). The actual cell-broadcast polygons. | [endpoint](https://services5.arcgis.com/cJn6oR1QqErYBL5d/arcgis/rest/services/NZ_CAP_Alerts_%28Read_only%29/FeatureServer/0) |
+| NEMA national electricity outages | 18 distributors incl. Wellington Electricity; customer counts; near-real-time. | [endpoint](https://services5.arcgis.com/cJn6oR1QqErYBL5d/arcgis/rest/services/electricity_outages_read_only/FeatureServer/0) |
+| NEMA CDEM group boundaries | Which CDEM group is responsible at any point. | [endpoint](https://services5.arcgis.com/cJn6oR1QqErYBL5d/arcgis/rest/services/CDEM_Group_Boundaries/FeatureServer/0) |
+| NEMA national tsunami evacuation zones | National vector tiles, republished 2026-05. Complements the region-only layer here. | [endpoint](https://tiles.arcgis.com/tiles/cJn6oR1QqErYBL5d/arcgis/rest/services/aotearoa_nz_tsunami_evacuation_zones/VectorTileServer) |
+| Community Emergency Hubs (GWRC/WREMO) | 126 hubs. Layers 1–6 of the same service: ambulance, fire, hospitals, medical centres, police. **CC BY-NC-ND 4.0.** Paginate. | [endpoint](https://mapping.gw.govt.nz/arcgis/rest/services/GW/Emergencies_P/MapServer/2) |
+| Hubs with activation-guide PDFs | Upper Hutt copy; `Link` field deep-links each hub's guide on getprepared.nz. | [endpoint](https://services1.arcgis.com/H0o1MSouS8mlA3T1/arcgis/rest/services/Community_Emergency_Hubs_in_Wellington/FeatureServer/0) |
+| GWRC live incident areas | Populated during activations — near-empty in peacetime, by design. | [endpoint](https://services2.arcgis.com/RS7BXJAO6ksvblJm/arcgis/rest/services/GWRC_EM_Incident_Areas_Layer_View/FeatureServer/0) |
+| WREMO priority roads / URM buildings | Post-event road reopening priorities; 568 unreinforced-masonry buildings. | [P1](https://services2.arcgis.com/RS7BXJAO6ksvblJm/arcgis/rest/services/Wairarapa_Priority_1_Roads_%28WREMO%29/FeatureServer/0) · [P2](https://services2.arcgis.com/RS7BXJAO6ksvblJm/arcgis/rest/services/Wairarapa_Priority_2_Roads_%28WREMO%29/FeatureServer/0) · [P3](https://services2.arcgis.com/RS7BXJAO6ksvblJm/arcgis/rest/services/Wairarapa_Priority_3_Roads_%28WREMO%29/FeatureServer/0) · [URM](https://services2.arcgis.com/RS7BXJAO6ksvblJm/arcgis/rest/services/WgtnRegion_EQ_URM_Sts/FeatureServer/0) |
+| FENZ live fires + fire season | Active fires, 2,597 burn permits, season-status polygons. Behind checkitsalright.nz. | [endpoint](https://utility.arcgis.com/usrsvcs/servers/b381ba9bdd4046c2b71a6b1a1e39da78/rest/services/FENZ/MapServer) |
+| FENZ fire danger API | Point → nearest fire-weather station + daily rating. Risk payloads empty in winter. Pattern: `/api/v1/station/{lng}/{lat}`. | [example](https://www.checkitsalright.nz/api/v1/station/174.7762/-41.2865) |
+| FENZ national incident CSVs | 8 years, CAD-sourced, **CC-BY 4.0**. No coordinates — geocode via Suburb + TLA. | [dataset](https://catalogue.data.govt.nz/dataset/fire-and-emergency-new-zealand-incident-data) |
+| NEMA base-data org (`nzemgeo`) | 460 items: St John stations (224), Coastguard (62), LandSAR (64), surf lifesaving (150), police (339), historic CD declarations 1967–2017 (212), places of worship (2,593), 250 m population grid, Survey123 rapid-building-assessment schemas. | [org root](https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services) |
 
 Also: **WCC's Emergency Assistance Centres view**
 (`WCC_Emergency_Assistance_Centres_(EACs)_VIEW` on the WCC org) is published but
@@ -63,16 +63,16 @@ GeoNet, all keyless, all CC-BY 3.0 NZ:
 
 | Feed | Notes | Endpoint |
 |---|---|---|
-| Quake catalogue | Seconds-to-minutes latency. **Filter out `quality: "deleted"`** — retractions appear inline. | `api.geonet.org.nz/quake?MMI=3` |
-| CAP alerts | One CAP parser also handles the NOAA feeds below. | `api.geonet.org.nz/cap/1.2/GPA1.0/feed/atom1.0/quake` |
-| Intensity | Instrument MMI vs crowdsourced felt reports. | `api.geonet.org.nz/intensity?type=measured` / `reported` |
-| Strong motion | Per-station PGA/PGV; 173 stations in the Wellington bbox. | `api.geonet.org.nz/intensity/strong/processed/{publicID}` |
-| **Harbour tsunami gauge** | 15-second sea level in the CBD. Detided residual = a ready-made tsunami/surge detector. | `tilde.geonet.org.nz/v4/data/coastal/WLGT/water-height-detided/40/15s/nil/latest/6h` |
-| DART deep-ocean buoys | ~1 h distant-source lead time. See gotchas below. | `tilde.geonet.org.nz/v4/data/dart/NZB/water-height-detided/43/15m/nil/latest/1d` |
-| GNSS deformation | Slow-slip transients at Wellington Airport — hazard building *before* an event. | `tilde.geonet.org.nz/v4/data/gnss/WGTN/displacement/nil/1d/east/latest/30d` |
-| FDSN waveforms | miniSEED obspy reads directly. HTTP 204 = not yet archived (incl. last ~24 h). WEL live channel: location `10`, `HHZ`. | `service.geonet.org.nz/fdsnws/{event\|station\|dataselect}/1/query` |
-| Open-data S3 | Anonymous list+get. 1-minute tide files back to 2007 — replay a past tsunami through your detector. | `geonet-open-data.s3-ap-southeast-2.amazonaws.com` |
-| Volcano + news | Ashfall/aviation relevance for Wellington. | `api.geonet.org.nz/volcano/val` · `/news/geonet` |
+| Quake catalogue | Seconds-to-minutes latency. **Filter out `quality: "deleted"`** — retractions appear inline. | [endpoint](https://api.geonet.org.nz/quake?MMI=3) |
+| CAP alerts | One CAP parser also handles the NOAA feeds below. | [endpoint](https://api.geonet.org.nz/cap/1.2/GPA1.0/feed/atom1.0/quake) |
+| Intensity | Instrument MMI vs crowdsourced felt reports. | [measured](https://api.geonet.org.nz/intensity?type=measured) · [reported](https://api.geonet.org.nz/intensity?type=reported) |
+| Strong motion | Per-station PGA/PGV; 173 stations in the Wellington bbox. Pattern: `/intensity/strong/processed/{publicID}`. | [example](https://api.geonet.org.nz/intensity/strong/processed/2020p666015) |
+| **Harbour tsunami gauge** | 15-second sea level in the CBD. Detided residual = a ready-made tsunami/surge detector. | [endpoint](https://tilde.geonet.org.nz/v4/data/coastal/WLGT/water-height-detided/40/15s/nil/latest/6h) |
+| DART deep-ocean buoys | ~1 h distant-source lead time. See gotchas below. | [endpoint](https://tilde.geonet.org.nz/v4/data/dart/NZB/water-height-detided/43/15m/nil/latest/1d) |
+| GNSS deformation | Slow-slip transients at Wellington Airport — hazard building *before* an event. | [endpoint](https://tilde.geonet.org.nz/v4/data/gnss/WGTN/displacement/nil/1d/east/latest/30d) |
+| FDSN waveforms | miniSEED obspy reads directly. HTTP 204 = not yet archived (incl. last ~24 h). WEL live channel: location `10`, `HHZ`. Pattern: `/fdsnws/{event\|station\|dataselect}/1/query`. | [service root](https://service.geonet.org.nz/) |
+| Open-data S3 | Anonymous list+get. 1-minute tide files back to 2007 — replay a past tsunami through your detector. | [bucket](https://geonet-open-data.s3-ap-southeast-2.amazonaws.com/?list-type=2&delimiter=/) |
+| Volcano + news | Ashfall/aviation relevance for Wellington. | [volcano](https://api.geonet.org.nz/volcano/val) · [news](https://api.geonet.org.nz/news/geonet) |
 
 GNS ArcGIS server (`gis.gns.cri.nz`, keyless):
 
