@@ -12,7 +12,7 @@ wcc_gis.features('wcc-11', limit=5)     # pull rows in WGS84
 
 **[Live telemetry](live-telemetry.md)** — river level, flow and rainfall from Greater Wellington's Hilltop server. Not in the spreadsheet, and the only real-time regional feed here.
 
-**[Additional sources](additional-sources.md)** — 60+ verified feeds beyond the spreadsheet: emergency alerts, power and water outages, GeoNet's live tsunami gauges, transport status, population layers — plus the dead ends already ruled out.
+**[Additional sources](additional-sources.md)** — 60+ verified feeds for the hackathon: emergency alerts, power and water outages, GeoNet's live tsunami gauges, transport status, population layers — plus the dead ends already ruled out.
 
 ## Wellington City Council
 

@@ -177,7 +177,7 @@ See [`docs/live-telemetry.md`](docs/live-telemetry.md).
 ## Additional sources
 
 See [`docs/additional-sources.md`](docs/additional-sources.md) — 60+ further
-feeds verified 2026-08-04, beyond the spreadsheet. Highlights:
+feeds for the hackathon, each verified 2026-08-04. Highlights:
 
 - **NEMA's open ArcGIS feeds** — the actual Emergency Mobile Alert broadcast
   polygons, and national electricity outages across 18 lines companies. No auth.

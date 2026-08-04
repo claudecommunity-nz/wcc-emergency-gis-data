@@ -1,10 +1,10 @@
-# Additional sources — beyond the spreadsheet
+# Additional sources
 
-**None of this is in the WCC spreadsheet.** It comes from a five-domain research
-sweep (hazards, weather & ocean, lifelines, population, emergency management) run
-for the hackathon. Every endpoint below was hit and verified returning real data
-on **2026-08-04** unless marked otherwise. Services change — re-verify before
-relying on one.
+**A second list, separate from the key datasets in this catalogue.** It comes
+from a five-domain research sweep (hazards, weather & ocean, lifelines,
+population, emergency management) run for the hackathon. Every endpoint below
+was hit and verified returning real data on **2026-08-04** unless marked
+otherwise. Services change — re-verify before relying on one.
 
 The strongest finds also have structured entries in
 [`data/sources-supplementary.json`](../data/sources-supplementary.json) under

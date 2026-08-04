@@ -167,7 +167,7 @@
     },
     "em_hackathon_bundle": {
       "name": "EM Impact Labs hackathon layer bundles (WCC + GWRC)",
-      "why": "WCC published a purpose-built bundle for the hackathon itself: 24 layers (soil, wind zones, tsunami evacuation, fault traces, liquefaction, coastal and stream inundation, overland flowpaths, transport) on one FeatureServer, plus a companion GW_Layers service with 6 GWRC hazard layers. Largely overlaps the spreadsheet datasets, but it is the officially-blessed stack in one call.",
+      "why": "WCC published a purpose-built bundle for the hackathon itself: 24 layers (soil, wind zones, tsunami evacuation, fault traces, liquefaction, coastal and stream inundation, overland flowpaths, transport) on one FeatureServer, plus a companion GW_Layers service with 6 GWRC hazard layers. Largely overlaps the datasets already in this catalogue, but it is the officially-blessed stack in one call.",
       "endpoint": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/EM_Hackathon_WCC_Layers/FeatureServer",
       "companion": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/GW_Layers/FeatureServer",
       "auth": "none",
