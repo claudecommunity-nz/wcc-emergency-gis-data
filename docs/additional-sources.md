@@ -99,127 +99,49 @@ wider Pacific Rim).
 
 ## Weather & sea state
 
-- **Baring Head wave buoy** — on the same Hilltop server as the river gauges.
-  Hsig/Hmax, period, direction, 15-minute water temperature. **Only the site
-  named `Wellington Harbour at Baring Head Wave Buoy (North (A))` is live** —
-  five similarly named sites return stale data without erroring (some years
-  old). Always check the last timestamp on any Hilltop series.
-- **Hilltop beyond rivers** — the server holds 3,339 sites total: soil moisture
-  and soil temperature (antecedent-wetness prior for landslide scoring), beach
-  water-quality sites, coastal erosion transects. One backing store; every
-  `.hts` filename resolves to the same catalogue.
-- **Open-Meteo** — five keyless APIs (forecast, marine, air quality, ERA5
-  archive), CC-BY 4.0. The standout is the **Flood API**
-  (`flood-api.open-meteo.com/v1/flood?latitude=…&longitude=…&daily=river_discharge&forecast_days=30`)
-  — 30-day GloFAS ensemble river discharge, the only free forward-looking
-  hydrology found. Returns UTC regardless of the `timezone` param.
-- **LINZ tide predictions** —
-  `static.charts.linz.govt.nz/tide-tables/maj-ports/csv/Wellington%202026.csv`
-  (2025–2029, Castlepoint too). Only this static host works; `www.linz.govt.nz`
-  403s scripts. Predicted tide + the WLGT detided residual = total water level.
-- **LAWA bulk downloads** — `lawa.org.nz/download-data`: air quality,
-  recreational water quality, groundwater as direct .xlsx. Media URLs use opaque
-  slugs — scrape the page for current links.
-- **MetService undocumented JSON** — `metservice.com/publicData/localForecastwellington`
-  and `localObs_wellington` work keyless, **but every payload embeds a
-  restricted-use notice** ("may only be used with explicit permission from
-  MetService"). Demo-only; the catalogued
-  [`metservice-warnings`](metservice-warnings.md) CAP feed is the licence-safe
-  path.
-- **NIWA tide + fire-weather APIs** — real endpoints, free key from
-  `developer.niwa.co.nz`. CliFlo is retired; skip it for a weekend build.
+| Source | Notes | Endpoint |
+|---|---|---|
+| Baring Head wave buoy | Hsig/Hmax, period, direction, 15-minute water temperature at the harbour entrance. **Only the site named `…Wave Buoy (North (A))` is live** — five similar names return stale data without erroring; check the last timestamp. Spaces must be `%20`, never `+`. | [example](https://hilltop.gw.govt.nz/Data.hts?Service=Hilltop&Request=GetData&Site=Wellington%20Harbour%20at%20Baring%20Head%20Wave%20Buoy%20%28North%20%28A%29%29&Measurement=Significant%20Wave%20Height%20%28Hsig%29&TimeInterval=P2D) |
+| Hilltop beyond rivers | The catalogued server holds 3,339 sites total: soil moisture and soil temperature (antecedent-wetness prior for landslide scoring), beach water quality, coastal erosion transects. Every `.hts` filename resolves to the same store; site recency varies wildly. | [site list](http://hilltop.gw.govt.nz/AirQuality.hts?Service=Hilltop&Request=SiteList&Location=LatLong) |
+| Open-Meteo | Five keyless APIs, CC-BY 4.0. The standout is **flood**: 30-day GloFAS ensemble river discharge, the only free forward-looking hydrology found. Returns UTC regardless of the `timezone` param. | [forecast](https://api.open-meteo.com/v1/forecast?latitude=-41.2865&longitude=174.7762&current=temperature_2m,wind_gusts_10m,precipitation) · [marine](https://marine-api.open-meteo.com/v1/marine?latitude=-41.34&longitude=174.85&current=wave_height,swell_wave_height) · [flood](https://flood-api.open-meteo.com/v1/flood?latitude=-41.13&longitude=175.07&daily=river_discharge&forecast_days=30) |
+| LINZ tide predictions | Annual CSVs 2025–2029, Castlepoint too. Only this static host works — `www.linz.govt.nz` 403s scripts. Predicted tide + the WLGT detided residual = total water level. Trailing fields can be empty; parse defensively. | [Wellington 2026](https://static.charts.linz.govt.nz/tide-tables/maj-ports/csv/Wellington%202026.csv) |
+| LAWA | Air quality, recreational water quality, groundwater and river ecology as direct .xlsx — the "is this reading unusual?" baseline. Media URLs use opaque slugs; scrape the page for current links. | [downloads](https://www.lawa.org.nz/download-data) |
+| MetService JSON | Works keyless, **but every payload embeds a restricted-use notice** ("only with explicit permission from MetService"). Demo-only; the catalogued [`metservice-warnings`](metservice-warnings.md) CAP feed is the licence-safe path. | [forecast](https://www.metservice.com/publicData/localForecastwellington) · [obs](https://www.metservice.com/publicData/localObs_wellington) |
+| NIWA tide + fire weather | Real endpoints, free key from the developer portal — worth one signup. CliFlo is retired; skip it for a weekend build. | [developer portal](https://developer.niwa.co.nz/) |
 
 ## Lifelines
 
-- **Transpower live grid load** — Wellington is zone `GZ8`, 5-minute MW
-  resolution. A step drop is probably the **fastest available signal of a mass
-  Wellington outage** — it moves before lines-company feeds populate. No REST
-  endpoint: the JSON is embedded in the page's `drupal-settings-json` blob at
-  `transpower.co.nz/system-operator/live-system-and-market-data/live-load-data`.
-  The companion consolidated page has Cook Strait HVDC flow.
-- **Metlink** — full GTFS zip keyless
-  (`static.opendata.metlink.org.nz/v1/gtfs/full.zip`); GTFS-RT vehicle
-  positions/alerts need a free key — **register at opendata.metlink.org.nz
-  before the event**.
-- **NZTA ArcGIS org** (`services.arcgis.com/CXBb7LAjgIIdcsPt`, 145 services,
-  keyless) — `EmergencyManagement_CarriagewayStatus` (1,015 SH segments with
-  lanes and traffic volumes), `LiveCamerasNZTA_Public_View` (13 Wellington
-  cameras with live JPEGs — URLs are `http://`, rewrite to https),
-  `TMS_Telemetry_Sites` (1.27M Wellington traffic-count rows — the region filter
-  is the string `'09 - Wellington'`, plain `'Wellington'` silently returns
-  nothing), EV chargers, rail, ports, safe stopping areas.
-- **WCC server layers** (`gis.wcc.govt.nz`, keyless) — live street
-  closures (`Transportation/StreetEventsAndRoadClosures`), 452 street-light
-  outages, the full 28-layer 3-waters network (hydrants, reservoirs, pump
-  stations — the power-dependent single points of failure; cross-reference
-  against the outage feeds), community facilities with addresses and phone
-  numbers.
-- **Cook Strait** — Interislander has a GraphQL endpoint
-  (`POST interislander.co.nz/graphql`, query `readDisruptions`; introspection
-  enabled) and live sailings as JSON embedded in the arrivals page. Bluebridge
-  is HTML-scrape only. Both ferry sites and Wellington Airport **403 bare
-  curl** — send a browser User-Agent.
-- **Wellington Airport flights** —
-  `wellingtonairport.co.nz/flights/?direction=A&day=YYYY-MM-DD`, JSON in a
-  `data-flights` script tag. Cancellation ratio = air-lifeline availability.
-- **CentrePort harbour telemetry** — public Grafana at
-  `portweather-public.omcinternational.com`: 1-minute tide at Queens Wharf
-  including `residual_m` (**storm surge above astronomical tide — a direct
-  inundation indicator**), wind at four wharf sites, Baring Head waves. Needs
-  header `X-Grafana-Org-Id: 338`; the tide sourcePath is stored with a leading
-  space (strip it); the `/api/ds/query` route always 500s — use the datasource
-  proxy route. Commercial telemetry published for display; rate-limit politely.
-- **Fuel & EV** — OSM has 19 fuel stations with per-fuel tags
-  (`fuel:diesel=yes` = generator/heavy-rescue refuelling) and 60 EV chargers.
-  Query with `nwr` + `out center;`, not `node` — node-only silently undercounts.
-- **Telecoms** — nothing public exists (Chorus or otherwise).
+| Source | Notes | Endpoint |
+|---|---|---|
+| Transpower live grid load | Wellington is zone `GZ8`, 5-minute MW. A step drop is probably the **fastest available signal of a mass Wellington outage**. No REST endpoint — the JSON is embedded in the page's `drupal-settings-json` blob. Companion consolidated page has Cook Strait HVDC flow. | [live load](https://www.transpower.co.nz/system-operator/live-system-and-market-data/live-load-data) |
+| Metlink | The complete bus/train/ferry network graph as one keyless zip, ~weekly refresh — the offline evacuation-routing backbone. GTFS-RT vehicle positions/alerts need a free key — **register at opendata.metlink.org.nz before the event**. | [GTFS zip](https://static.opendata.metlink.org.nz/v1/gtfs/full.zip) |
+| NZTA / Waka Kotahi org | 145 keyless services. Carriageway status: 1,015 SH segments with lanes and traffic volumes. Cameras: 13 in Wellington with live JPEGs (URLs are `http://` — rewrite to https). Traffic counts: 1.27M Wellington rows — the region filter is the string `'09 - Wellington'`, plain `'Wellington'` silently returns nothing. | [carriageways](https://services.arcgis.com/CXBb7LAjgIIdcsPt/ArcGIS/rest/services/EmergencyManagement_CarriagewayStatus/FeatureServer/0) · [cameras](https://services.arcgis.com/CXBb7LAjgIIdcsPt/ArcGIS/rest/services/LiveCamerasNZTA_Public_View/FeatureServer/0) · [traffic counts](https://services.arcgis.com/CXBb7LAjgIIdcsPt/ArcGIS/rest/services/TMS_Telemetry_Sites/FeatureServer/0) |
+| WCC street & water layers | Live council road closures, 452 street-light outages, and the 28-layer 3-waters network — hydrants, reservoirs, pump stations (the power-dependent single points of failure; cross-reference the outage feeds). | [closures](https://gis.wcc.govt.nz/arcgis/rest/services/Transportation/StreetEventsAndRoadClosures/MapServer/1) · [street lights](https://gis.wcc.govt.nz/arcgis/rest/services/Transportation/StreetLightOutages/MapServer/0) · [3 waters](https://gis.wcc.govt.nz/arcgis/rest/services/WaterServices/WCC_3_Waters_Underground_Services_Backup/MapServer) |
+| Cook Strait ferries | Interislander: GraphQL (POST, query `readDisruptions`; introspection enabled) plus live sailings as JSON embedded in the arrivals page. Bluebridge: HTML scrape only. Both ferry sites **403 bare curl** — send a browser User-Agent. | [graphql](https://www.interislander.co.nz/graphql) · [sailings](https://www.interislander.co.nz/plan/arrivals-and-departures) · [bluebridge](https://www.bluebridge.co.nz/service-alerts/) |
+| Wellington Airport | Full flights board as JSON in a `data-flights` script tag; cancellation ratio = air-lifeline availability. Append `&day=YYYY-MM-DD` for other days. 403s bare curl. | [arrivals](https://www.wellingtonairport.co.nz/flights/?direction=A) · [departures](https://www.wellingtonairport.co.nz/flights/?direction=D) |
+| CentrePort harbour telemetry | Public Grafana: 1-minute tide at Queens Wharf incl. `residual_m` (**storm surge above astronomical tide — a direct inundation indicator**), wind at four wharf sites, Baring Head waves. Needs header `X-Grafana-Org-Id: 338`; the tide sourcePath is stored with a leading space (strip it); `/api/ds/query` always 500s — use the datasource proxy route. Rate-limit politely. | [dashboards](https://portweather-public.omcinternational.com) |
+| Fuel & EV charging | OSM has 19 fuel stations with per-fuel tags (`fuel:diesel=yes` = generator/heavy-rescue refuelling) and 60 EV chargers. Query with `nwr` + `out center;`, not `node` — node-only silently undercounts. ODbL. | [overpass](https://overpass-api.de/api/interpreter) |
+| Telecoms | Nothing public exists (Chorus or otherwise). | — |
 
 ## People & buildings
 
-- **WCC GIS server** — 100,501 building footprints (with base elevation and
-  approximate height), 101,415 address points, community centres, libraries,
-  toilets, suburb boundaries. All serve `f=geojson&outSR=4326` directly. The
-  layer titled "WCC Shelters" (746 records) is **bus shelters**.
-- **MoE school directory** — 2,578 schools with coordinates and rolls; 82 in
-  Wellington City totalling 38,197 students. educationcounts.govt.nz blocks
-  scripts; the data.govt.nz mirror regenerates daily (dataset
-  `c1923d33-e781-46c9-9ea1-d9b850082be4`).
-- **EHINZ Social Vulnerability Indicators 2023** — built specifically for
-  natural hazards: SA2-level vulnerability across nine dimensions, 2013/2018/2023.
-  Direct download at `ehinz.ac.nz` (Full_SVI_dataset_June2025.xlsx). Better for
-  this job than NZDep, whose Otago host blocks scripted downloads.
-- **OSM via Overpass** — verified Wellington counts: 1,330 fire hydrants, 265
-  shelters, 123 public toilets, 112 drinking-water points, 55 defibrillators
-  (with location notes), 42 supermarkets, 33 pharmacies. Use a bbox
-  (`-41.36,174.70,-41.14,174.90`) — the named-area query returns zero. ODbL
-  (attribution + share-alike). Rate limiting is aggressive; cache.
-  `emergency=assembly_point` is 0 in Wellington — the hubs layer is the
-  substitute.
-- **LINZ Data Service** (free instant key, CC-BY 4.0) — 3.24M national building
-  outlines (layer 101290), 2.42M weekly-refreshed addresses (**layer 123113**,
-  not the older "NZ Street Address" id tutorials cite), hospital/school
-  footprints (105588), 1 m LiDAR DEM, 2025-26 Wellington aerials. Keyless
-  basemap tiles exist via LINZ's documented public demo key on
-  `basemaps.linz.govt.nz`.
-- **Stats NZ datafinder** (free key, CC-BY 4.0) — 2023 census at SA1/SA2 and the
-  **250 m estimated-resident-population grid** (layer 119709, 201,693 cells):
-  population grid × hazard polygon = a defensible "people affected" number with
-  no boundary joins. The Koordinates catalogue/metadata APIs on LINZ, Stats and
-  LRIS need **no key** — resolve layer ids and licences before anyone signs up.
+| Source | Notes | Endpoint |
+|---|---|---|
+| WCC GIS server | 100,501 building footprints (with base elevation and approximate height), 101,415 address points, community facilities, suburb boundaries — all serve `f=geojson&outSR=4326` directly. The layer titled "WCC Shelters" (746 records) is **bus shelters**. | [buildings](https://gis.wcc.govt.nz/arcgis/rest/services/PropertyAndBoundaries/BuildingFootprints/MapServer/0) · [addresses](https://gis.wcc.govt.nz/arcgis/rest/services/PropertyAndBoundaries/Address/MapServer/0) |
+| MoE school directory | 2,578 schools with coordinates and rolls; 82 in Wellington City totalling 38,197 students. educationcounts.govt.nz blocks scripts; this data.govt.nz mirror regenerates daily at a stable URL. | [download](https://catalogue.data.govt.nz/dataset/c1923d33-e781-46c9-9ea1-d9b850082be4/resource/4b292323-9fcc-41f8-814b-3c7b19cf14b3/download) |
+| EHINZ Social Vulnerability Indicators 2023 | Built specifically for natural hazards: SA2-level vulnerability across nine dimensions, 2013/2018/2023 series. Better for this job than NZDep, whose host blocks scripted downloads. | [dataset (xlsx)](https://www.ehinz.ac.nz/assets/Social-Vulnerability-Indicators/2025-SVI-update/Full_SVI_dataset_June2025.xlsx) |
+| OSM via Overpass | Verified Wellington counts: 1,330 fire hydrants, 265 shelters, 123 toilets, 112 drinking-water points, 55 defibrillators (with location notes), 42 supermarkets, 33 pharmacies. Use the bbox `-41.36,174.70,-41.14,174.90` — the named-area query returns zero. `emergency=assembly_point` is 0; the hubs layer is the substitute. ODbL; cache — rate limits are aggressive. | [overpass](https://overpass-api.de/api/interpreter) |
+| LINZ Data Service | Free instant key, CC-BY 4.0. 3.24M national building outlines, 2.42M weekly-refreshed addresses (**layer 123113**, not the older id tutorials cite), hospital/school footprints (105588), 1 m LiDAR DEM. Keyless basemap tiles via LINZ's documented public demo key. | [buildings](https://data.linz.govt.nz/layer/101290) · [addresses](https://data.linz.govt.nz/layer/123113) · [basemaps](https://basemaps.linz.govt.nz) |
+| Stats NZ datafinder | Free key, CC-BY 4.0. 2023 census at SA1/SA2 and the **250 m estimated-resident-population grid** (201,693 cells): population grid × hazard polygon = a defensible "people affected" number with no boundary joins. The Koordinates catalogue APIs on LINZ, Stats and LRIS need **no key** for metadata — resolve layer ids and licences before anyone signs up. | [250 m grid](https://datafinder.stats.govt.nz/layer/119709) |
 
 ## Global feeds that work over Wellington
 
-- **OpenSky Network** — live aircraft, anonymous:
-  `opensky-network.org/api/states/all?lamin=-41.6&lomin=174.5&lamax=-41.0&lomax=175.3`.
-  A sudden drop to zero movements is a fast unofficial airport-closure signal.
-- **Copernicus Sentinel** — anonymous OData search, free registration to
-  download; Sentinel-2 revisits Wellington (tile T60GUV) roughly every 5 days.
-  Sentinel is **not** in their STAC endpoint — use OData.
-- **NASA FIRMS** (free key) — satellite active-fire over the NZ bbox
-  `165,-47,179,-34`; the cross-check on FENZ's ground truth.
-- **aisstream.io** (free key) — WebSocket AIS for harbour and Cook Strait
-  traffic. Volunteer-receiver-sourced: test Wellington coverage before
-  committing a demo to it. No NZ-government public AIS feed exists.
+| Source | Notes | Endpoint |
+|---|---|---|
+| OpenSky Network | Live aircraft, anonymous. A sudden drop to zero movements is a fast unofficial airport-closure signal. | [endpoint](https://opensky-network.org/api/states/all?lamin=-41.6&lomin=174.5&lamax=-41.0&lomax=175.3) |
+| Copernicus Sentinel | Anonymous OData search, free registration to download; Sentinel-2 revisits Wellington (tile T60GUV) roughly every 5 days. Sentinel is **not** in their STAC endpoint — use OData. | [OData catalogue](https://catalogue.dataspace.copernicus.eu/odata/v1/Products) |
+| NASA FIRMS | Free key required (`DEMO_KEY` is rejected). Satellite active-fire over the NZ bbox `165,-47,179,-34` — the cross-check on FENZ's ground truth. | [get a key](https://firms.modaps.eosdis.nasa.gov/api/map_key/) |
+| aisstream.io | Free key, WebSocket (`wss://stream.aisstream.io/v0/stream`) for harbour and Cook Strait vessel traffic. Volunteer-receiver-sourced — test Wellington coverage before committing a demo to it. No NZ-government public AIS feed exists. | [site](https://aisstream.io) |
 
 ## Dead ends — verified, so nobody re-burns the time
 
