@@ -117,10 +117,14 @@ class TestCatalogueIntegrity:
         assert len(hits) == sum(1 for r in records if matches(r))
 
     def test_scope_counts_match_the_catalogue_header(self, catalogue):
+        # The scope counts cover the spreadsheet's blocks; promoted datasets
+        # are counted separately and would otherwise inflate them.
+        sheet = [r for r in wcc_gis.datasets() if r.get("from_spreadsheet")]
         for scope, expected in catalogue["counts"].items():
-            if scope == "total":
+            if scope in ("total", "from_spreadsheet", "promoted"):
                 continue
-            assert len(wcc_gis.search(scope=scope)) == expected, scope
+            actual = len([r for r in sheet if r["scope"] == scope])
+            assert actual == expected, scope
 
     def test_queryable_true_and_false_partition_the_catalogue(self, records):
         yes = {r["id"] for r in wcc_gis.search(queryable=True)}

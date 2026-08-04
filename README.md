@@ -6,9 +6,11 @@ The public GIS datasets Wellington City Council Emergency Management shared for
 the Impact Lab hackathon — catalogued, checked, and made queryable in about a
 minute.
 
-**68 datasets** across city, regional and national scope: flood, landslide,
-earthquake, tsunami, coastal inundation, climate. Plus live river-level and
-rainfall telemetry that wasn't in the original spreadsheet.
+**74 datasets**: the 67 from the Council's spreadsheet — flood, landslide,
+earthquake, tsunami, coastal inundation, climate — plus 7 researched and
+promoted because a hackathon about emergency response needs them: where people
+shelter, which roads reopen first, who has no power or water, and who is least
+able to cope. Plus live river-level and rainfall telemetry.
 
 > Hackathon material. These are hazard-planning layers, not live emergency
 > information. **In an emergency call 111.**
@@ -79,9 +81,28 @@ which is which, and so is the explorer.
 
 | Kind | Count | What to do |
 |---|---:|---|
-| **Feature layers** | 39 | Query them. GeoJSON out, WGS84. |
+| **Feature layers** | 45 | Query them. GeoJSON out, WGS84. |
 | **Raster layers** | 25 | No features exist — ask the service to draw a PNG. |
 | **Other routes** | 4 | Real data, but via WFS / bulk file / another dataset. |
+
+### Promoted datasets
+
+Seven are not from the spreadsheet. They are addressed by id like anything else
+and carry `from_spreadsheet: false`:
+
+| id | What it is |
+|---|---:|
+| `deprivation-2023` | NZDep2023 by SA1 — 1,936 areas in Wellington City. The hazard layers say where; this says who. |
+| `emergency-routes` | 429 road segments in post-quake reopening order |
+| `community-emergency-hubs` | The 126 places people are told to go |
+| `emergency-water-tanks` | 45 tanks for when the reticulated supply fails |
+| `water-network-faults` | Live open fault jobs across the network |
+| `nema-cap-alerts` | Emergency Mobile Alert broadcast polygons |
+| `electricity-outages` | Live national outage points |
+
+The spreadsheet reconciliation is unaffected: `verify_catalogue.py` still checks
+exactly 67 records against the sheet and skips the promoted ones, which have no
+source row.
 
 ---
 
