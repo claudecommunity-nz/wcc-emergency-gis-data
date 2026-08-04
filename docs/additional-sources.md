@@ -61,18 +61,18 @@ event. Wire it in now and it lights up automatically.
 
 GeoNet, all keyless, all CC-BY 3.0 NZ:
 
-| Feed | Endpoint | Notes |
+| Feed | Notes | Endpoint |
 |---|---|---|
-| Quake catalogue | `api.geonet.org.nz/quake?MMI=3` | Seconds-to-minutes latency. **Filter out `quality: "deleted"`** — retractions appear inline. |
-| CAP alerts | `api.geonet.org.nz/cap/1.2/GPA1.0/feed/atom1.0/quake` | One CAP parser also handles the NOAA feeds below. |
-| Intensity | `api.geonet.org.nz/intensity?type=measured` / `reported` | Instrument MMI vs crowdsourced felt reports. |
-| Strong motion | `api.geonet.org.nz/intensity/strong/processed/{publicID}` | Per-station PGA/PGV; 173 stations in the Wellington bbox. |
-| **Harbour tsunami gauge** | `tilde.geonet.org.nz/v4/data/coastal/WLGT/water-height-detided/40/15s/nil/latest/6h` | 15-second sea level in the CBD. Detided residual = a ready-made tsunami/surge detector. |
-| DART deep-ocean buoys | `tilde.geonet.org.nz/v4/data/dart/NZB/water-height-detided/43/15m/nil/latest/1d` | ~1 h distant-source lead time. See gotchas below. |
-| GNSS deformation | `tilde.geonet.org.nz/v4/data/gnss/WGTN/displacement/nil/1d/east/latest/30d` | Slow-slip transients at Wellington Airport — hazard building *before* an event. |
-| FDSN waveforms | `service.geonet.org.nz/fdsnws/{event\|station\|dataselect}/1/query` | miniSEED obspy reads directly. HTTP 204 = not yet archived (incl. last ~24 h). WEL live channel: location `10`, `HHZ`. |
-| Open-data S3 | `geonet-open-data.s3-ap-southeast-2.amazonaws.com` | Anonymous list+get. 1-minute tide files back to 2007 — replay a past tsunami through your detector. |
-| Volcano + news | `api.geonet.org.nz/volcano/val` · `/news/geonet` | Ashfall/aviation relevance for Wellington. |
+| Quake catalogue | Seconds-to-minutes latency. **Filter out `quality: "deleted"`** — retractions appear inline. | `api.geonet.org.nz/quake?MMI=3` |
+| CAP alerts | One CAP parser also handles the NOAA feeds below. | `api.geonet.org.nz/cap/1.2/GPA1.0/feed/atom1.0/quake` |
+| Intensity | Instrument MMI vs crowdsourced felt reports. | `api.geonet.org.nz/intensity?type=measured` / `reported` |
+| Strong motion | Per-station PGA/PGV; 173 stations in the Wellington bbox. | `api.geonet.org.nz/intensity/strong/processed/{publicID}` |
+| **Harbour tsunami gauge** | 15-second sea level in the CBD. Detided residual = a ready-made tsunami/surge detector. | `tilde.geonet.org.nz/v4/data/coastal/WLGT/water-height-detided/40/15s/nil/latest/6h` |
+| DART deep-ocean buoys | ~1 h distant-source lead time. See gotchas below. | `tilde.geonet.org.nz/v4/data/dart/NZB/water-height-detided/43/15m/nil/latest/1d` |
+| GNSS deformation | Slow-slip transients at Wellington Airport — hazard building *before* an event. | `tilde.geonet.org.nz/v4/data/gnss/WGTN/displacement/nil/1d/east/latest/30d` |
+| FDSN waveforms | miniSEED obspy reads directly. HTTP 204 = not yet archived (incl. last ~24 h). WEL live channel: location `10`, `HHZ`. | `service.geonet.org.nz/fdsnws/{event\|station\|dataselect}/1/query` |
+| Open-data S3 | Anonymous list+get. 1-minute tide files back to 2007 — replay a past tsunami through your detector. | `geonet-open-data.s3-ap-southeast-2.amazonaws.com` |
+| Volcano + news | Ashfall/aviation relevance for Wellington. | `api.geonet.org.nz/volcano/val` · `/news/geonet` |
 
 GNS ArcGIS server (`gis.gns.cri.nz`, keyless):
 
