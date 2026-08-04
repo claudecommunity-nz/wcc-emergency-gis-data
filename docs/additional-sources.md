@@ -143,6 +143,33 @@ wider Pacific Rim).
 | NASA FIRMS | Free key required (`DEMO_KEY` is rejected). Satellite active-fire over the NZ bbox `165,-47,179,-34` — the cross-check on FENZ's ground truth. | [get a key](https://firms.modaps.eosdis.nasa.gov/api/map_key/) |
 | aisstream.io | Free key, WebSocket (`wss://stream.aisstream.io/v0/stream`) for harbour and Cook Strait vessel traffic. Volunteer-receiver-sourced — test Wellington coverage before committing a demo to it. No NZ-government public AIS feed exists. | [site](https://aisstream.io) |
 
+## People at risk, cameras and comms
+
+Added 2026-08-04 from a sweep of two adjacent repos (an aggregated NZ emergency
+API, and a library of NZ data skills). All keyless, all verified.
+
+| Source | Notes | Endpoint |
+|---|---|---|
+| **NZ Index of Deprivation 2023** | 32,746 SA1 polygons with decile 1–10; **1,936 intersect Wellington City**. The catalogue says where the hazard is — this says who is in it. Layer `0` SA1, `1` SA2. Licence not stated on the service; check before republishing. | [FeatureServer](https://services6.arcgis.com/ZVM1rEuVZjtC1Wwk/arcgis/rest/services/New_Zealand_Index_of_Deprivation_2023_WFL1/FeatureServer) |
+| **NZTA traffic cameras** | 319 nationally, ~42 around Wellington, each with a live JPEG. Check `Offline` and `UnderMaintenance` — a dead camera still appears. | [cameras.json](https://www.journeys.nzta.govt.nz/assets/map-data-cache/cameras.json) |
+| **NZTA delays** | 144 current entries, GeoJSON, companion to the camera feed. | [delays.json](https://www.journeys.nzta.govt.nz/assets/map-data-cache/delays.json) |
+| **2degrees mobile outages** | Planned and unplanned, with location and affected area. Comms failure is not otherwise covered here. | [publishedOutages](https://api.2degrees.nz/outages/publishedOutages) |
+| **Civil Defence EMA feed** | RSS of Emergency Mobile Alerts actually broadcast. Empty between events — that is normal. | [rss/pwp](https://alerthub.civildefence.govt.nz/rss/pwp) |
+
+Two corrections to the lists above, from testing rather than assumption:
+
+- `civildefence.govt.nz` is listed under dead ends. That is the main site; the
+  **alerthub** subdomain does respond.
+- One NZ publishes only a config file keylessly, and its outage list needs a
+  GraphQL POST — so it is not a drop-in like 2degrees.
+
+### Checked and not worth chasing
+
+- **`hilltop.gw.govt.nz/data.hts`** — an alias of `Telemetry.hts`, not a second
+  dataset. Identical 3,340 sites and 70 measurements per site.
+- **LINZ title memorials** (Building Act s73/s74 natural-hazard memorials) —
+  genuinely interesting, but needs a LINZ key, so out of scope here.
+
 ## Dead ends — verified, so nobody re-burns the time
 
 - `civildefence.govt.nz` / `getready.govt.nz` — Cloudflare-blocked, no API. The

@@ -141,7 +141,7 @@
       "site_count": 3339,
       "sites_with_coordinates": 2787,
       "verified": true,
-      "gotcha": "Spaces in site names must be percent-encoded as %20. A '+' is NOT decoded server-side and returns 'No data for site'.",
+      "gotcha": "Spaces in site names must be percent-encoded as %20. A '+' is NOT decoded server-side and returns 'No data for site'. The same server also answers on /data.hts; it is an alias, not a second dataset — both return the identical 3,340 sites and 70 measurements per site, so there is nothing extra to fetch there.",
       "requests": {
         "site_list": "?service=Hilltop&request=SiteList&location=LatLong",
         "measurements_at_site": "?service=Hilltop&request=MeasurementList&Site=<site>",
@@ -309,6 +309,74 @@
       "auth": "none for static GTFS; realtime (api.opendata.metlink.org.nz/v1/gtfs-rt/*) needs a free key from opendata.metlink.org.nz — register before the event",
       "verified": true,
       "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "nz_deprivation_2023": {
+      "name": "NZ Index of Deprivation 2023 (NZDep2023) by small area",
+      "why": "The catalogue can say where the tsunami zone is but nothing about who lives in it. NZDep2023 is the standard small-area measure of socioeconomic deprivation, and deprivation decile is the usual proxy for who cannot self-evacuate, lacks transport, or needs checking on first. 32,746 SA1 polygons nationally; 1,936 intersect the Wellington City bounding box.",
+      "endpoint": "https://services6.arcgis.com/ZVM1rEuVZjtC1Wwk/arcgis/rest/services/New_Zealand_Index_of_Deprivation_2023_WFL1/FeatureServer",
+      "layers": {
+        "0": "Statistical Area 1 (SA1) — 32,746 polygons",
+        "1": "Statistical Area 2 (SA2)"
+      },
+      "auth": "none",
+      "fields": {
+        "SA12023_code": "small-area code",
+        "NZDep2023": "decile 1 (least deprived) to 10 (most)",
+        "NZDep2023_Score": "underlying score"
+      },
+      "example": "/0/query?where=1%3D1&outFields=SA12023_code,NZDep2023&outSR=4326&geometry=174.62,-41.36,174.94,-41.14&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson",
+      "licence": "Not stated on the service. Underlying NZDep2023 is University of Otago work published with Stats NZ geographies — check before republishing.",
+      "verified": true,
+      "found_via": "cyclone.api and thecolab-ai/.skills sweep; independently verified 2026-08-04"
+    },
+    "nzta_traffic_cameras": {
+      "name": "NZTA live traffic cameras and delays",
+      "why": "319 state-highway cameras nationally, about 42 around the Wellington region, each with a live JPEG URL — the thing an operations room actually looks at. The catalogue already has NZTA warnings; this is the picture behind them. A companion delays feed carries 144 current entries.",
+      "endpoint": "https://www.journeys.nzta.govt.nz/assets/map-data-cache/cameras.json",
+      "delays_endpoint": "https://www.journeys.nzta.govt.nz/assets/map-data-cache/delays.json",
+      "auth": "none",
+      "protocol": "GeoJSON",
+      "fields": {
+        "Name": "camera name",
+        "ImageUrl": "live JPEG",
+        "ThumbUrl": "thumbnail",
+        "Offline": "0/1",
+        "UnderMaintenance": "0/1",
+        "Direction": "view direction"
+      },
+      "gotcha": "Check Offline and UnderMaintenance before showing an image — a camera that is down still appears in the feed. Images are fetched straight from trafficnz.info/camera/<id>.jpg.",
+      "verified": true,
+      "found_via": "cyclone.api and thecolab-ai/.skills sweep; independently verified 2026-08-04"
+    },
+    "telco_outages": {
+      "name": "Mobile network outages (2degrees, One NZ)",
+      "why": "Comms failure is a first-order emergency concern and nothing else in the catalogue covers it. 2degrees publishes planned and unplanned outages as plain JSON with location and affected area.",
+      "endpoint": "https://api.2degrees.nz/outages/publishedOutages",
+      "auth": "none",
+      "protocol": "JSON",
+      "fields": {
+        "type": "Planned/Unplanned",
+        "status": "",
+        "startTime": "",
+        "endTime": "",
+        "location": "",
+        "geoLocation": "",
+        "affectedArea": "",
+        "priority": ""
+      },
+      "gotcha": "One NZ publishes only a config file keylessly (one.nz/getconfigvalues/outage-config.json, itself JSON mislabelled as text/html); its actual outage list sits behind a GraphQL POST and is not a simple GET. NEMA's national electricity outage feed covers power, not telco.",
+      "verified": true,
+      "found_via": "cyclone.api and thecolab-ai/.skills sweep; independently verified 2026-08-04"
+    },
+    "civil_defence_ema_feed": {
+      "name": "Civil Defence Emergency Mobile Alert feed",
+      "why": "The RSS feed of Emergency Mobile Alerts actually broadcast. Note that docs/additional-sources.md lists civildefence.govt.nz under dead ends — that is the main site; this alerthub subdomain responds.",
+      "endpoint": "https://alerthub.civildefence.govt.nz/rss/pwp",
+      "auth": "none",
+      "protocol": "RSS",
+      "gotcha": "Empty between events — it carried no items when checked, which is the normal state. Test your parser against nema_cap_alerts, which has the broadcast polygons and current content.",
+      "verified": true,
+      "found_via": "cyclone.api and thecolab-ai/.skills sweep; independently verified 2026-08-04"
     }
   }
 }
