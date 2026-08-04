@@ -58,6 +58,13 @@ const MONITOR = (() => {
     });
   }
 
+  /* The view can render before anything has been started, so every entry point
+     that touches storage opens it on demand rather than assuming start() ran. */
+  async function ensure() {
+    if (!db) db = await open();
+    return db;
+  }
+
   function put(sample) {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
@@ -67,7 +74,8 @@ const MONITOR = (() => {
     });
   }
 
-  function readSince(since) {
+  async function readSince(since) {
+    await ensure();
     return new Promise((resolve, reject) => {
       const out = [];
       const tx = db.transaction(STORE, "readonly");
@@ -96,7 +104,8 @@ const MONITOR = (() => {
     };
   }
 
-  function clearAll() {
+  async function clearAll() {
+    await ensure();
     return new Promise((resolve) => {
       const tx = db.transaction(STORE, "readwrite");
       tx.objectStore(STORE).clear();
@@ -165,7 +174,7 @@ const MONITOR = (() => {
   /* ----------------------------------------------------------------- api */
 
   async function start(datasets) {
-    if (!db) db = await open();
+    await ensure();
     // Only sources that can actually be checked cheaply.
     sources = datasets.filter((d) => d.serviceRoot && !d.emptyService
                                      && checkUrl(d) !== null);
