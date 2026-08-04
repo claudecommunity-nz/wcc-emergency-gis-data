@@ -29,6 +29,7 @@ https://gis.wcc.govt.nz/arcgis/rest/services/Environment/GNSSLIDEMorphologicalDa
 - Geometry: `esriGeometryPolyline`
 - Max records per request: `2000`
 - Layer type: `Feature Layer`
+- Features: `55734`
 
 ## Use it
 

@@ -255,7 +255,7 @@ def index(records, probes, counts):
              "One page per dataset. Ids are stable — use them with `wcc_gis`.", "",
              "```python", "import wcc_gis",
              "wcc_gis.search('flood')                 # find one",
-             "wcc_gis.features('wcc-11', limit=5)     # pull rows in WGS84", "```", "",
+             "wcc_gis.features('tsunami-evacuation-zones', limit=5)   # rows in WGS84", "```", "",
              "**[Live telemetry](live-telemetry.md)** — river level, flow and rainfall "
              "from Greater Wellington's Hilltop server. Not in the spreadsheet, and the "
              "only real-time regional feed here.", ""]

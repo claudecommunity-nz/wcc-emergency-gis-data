@@ -7,7 +7,7 @@ One page per dataset. Ids are stable — use them with `wcc_gis`.
 ```python
 import wcc_gis
 wcc_gis.search('flood')                 # find one
-wcc_gis.features('wcc-11', limit=5)     # pull rows in WGS84
+wcc_gis.features('tsunami-evacuation-zones', limit=5)   # rows in WGS84
 ```
 
 **[Live telemetry](live-telemetry.md)** — river level, flow and rainfall from Greater Wellington's Hilltop server. Not in the spreadsheet, and the only real-time regional feed here.
@@ -22,8 +22,8 @@ wcc_gis.features('wcc-11', limit=5)     # pull rows in WGS84
 | [`overland-flowpath`](overland-flowpath.md) | Overland Flowpath (Proposed District Plan) | Flood data | 17 | live |
 | [`ponding-areas`](ponding-areas.md) | Ponding Inundation Area (Proposed District Plan) | Flood data | 17 | live |
 | [`flood-depths`](flood-depths.md) | Wellington City Modelled Flood Depths | Flood data | — | live |
-| [`landslide-features`](landslide-features.md) | Landslide Morphology: Geomorphic Features (GNS SLIDE) | Landslides | — | live |
-| [`landslide-process`](landslide-process.md) | Landslide Morphology: Geomorphic Process (GNS SLIDE) | Landslides | — | live |
+| [`landslide-features`](landslide-features.md) | Landslide Morphology: Geomorphic Features (GNS SLIDE) | Landslides | 55734 | live |
+| [`landslide-process`](landslide-process.md) | Landslide Morphology: Geomorphic Process (GNS SLIDE) | Landslides | 6401 | live |
 | [`landslide-materials`](landslide-materials.md) | Landslide Morphology: Interpreted Materials (GNS SLIDE) | Landslides | 9215 | live |
 | [`earthquake-prone-buildings`](earthquake-prone-buildings.md) | Earthquake-Prone Building Locations | Earthquake Hazard data | 480 | live |
 | [`tsunami-evacuation-zones`](tsunami-evacuation-zones.md) | Tsunami Evacuation Zones (Wellington City) | Earthquake Hazard data | 19 | live |
@@ -49,7 +49,7 @@ wcc_gis.features('wcc-11', limit=5)     # pull rows in WGS84
 | [`flood-hazard-areas`](flood-hazard-areas.md) | Flood Hazard Areas (50/100/400-year ARI) | Flood Data | — | live |
 | [`flood-exposure-map`](flood-exposure-map.md) | Regional Flood Exposure Web Map | Flood Data | — | not public |
 | [`river-levels-viewer`](river-levels-viewer.md) | River Levels & Rainfall Viewer | Flood Data | 47 | page only |
-| [`rainfall-observations`](rainfall-observations.md) | Rainfall Observations (Hilltop telemetry) | Flood Data | 2 | page only |
+| [`rainfall-observations`](rainfall-observations.md) | Rainfall Observations (Hilltop telemetry) | Flood Data | 47 | page only |
 | [`climate-wind-magnitude`](climate-wind-magnitude.md) | Climate projection: windy days magnitude (99th percentile daily mean wind, % change) | Climate Data | — | live |
 | [`climate-windy-days`](climate-windy-days.md) | Climate projection: windy days over 10 m/s (change in days per year) | Climate Data | — | live |
 | [`climate-hot-days`](climate-hot-days.md) | Climate projection: hot days over 25°C (change in days per year) | Climate Data | — | live |
@@ -90,7 +90,7 @@ wcc_gis.features('wcc-11', limit=5)     # pull rows in WGS84
 | [`coastal-inundation-index`](coastal-inundation-index.md) | Coastal Sensitivity Index: Inundation | — | 1811 | dead link |
 | [`coastal-landform`](coastal-landform.md) | NZ Coastal Classification: Coastal Landform Type | — | 1790 | live |
 | [`groundwater-monitoring`](groundwater-monitoring.md) | National Groundwater Monitoring Programme | — | — | page only |
-| [`metservice-warnings`](metservice-warnings.md) | MetService Weather Warnings (CAP) | — | 6 | live |
+| [`metservice-warnings`](metservice-warnings.md) | MetService Weather Warnings (CAP) | — | 5 | live |
 | [`nzta-warnings`](nzta-warnings.md) | NZTA Highway Warnings | — | — | live |
 | [`shaking-layers`](shaking-layers.md) | GNS ShakingLayers (Ground Motion) | — | — | live |
 | [`coastal-flood-1pct-aep`](coastal-flood-1pct-aep.md) | NZ 1% AEP extreme sea-level flooding (NIWA, Paulik et al. 2023) | Coastal Inundation | — |  |

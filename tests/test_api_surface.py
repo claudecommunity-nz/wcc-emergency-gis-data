@@ -1164,16 +1164,14 @@ def test_image_export_helper_exists():
         wcc_gis.features("slope-degrees", limit=1)
 
 
-def test_point_and_buffer_filters_are_hand_rolled_three_times():
-    """07 once, 08 twice - the same four keys, copy-pasted into ``extra``."""
-    hits = []
-    for path in sorted(EXAMPLES.glob("*.py")):
-        hits += [path.name] * path.read_text().count("esriGeometryPoint")
-    assert hits == ["07_whats_the_hazard_here.py",
-                    "08_situation_report.py", "08_situation_report.py"]
-    assert "esriSRUnit_Meter" in (EXAMPLES / "08_situation_report.py").read_text()
-
-
+def test_point_and_buffer_filters_use_the_sdk():
+    """at=/near= exist because the examples kept building these by hand."""
+    hand_rolled = [f.name for f in sorted(EXAMPLES.glob("*.py"))
+                   if "esriGeometryPoint" in f.read_text()]
+    assert hand_rolled == [], f"still hand-rolling spatial filters: {hand_rolled}"
+    users = [f.name for f in sorted(EXAMPLES.glob("*.py"))
+             if "at=(" in f.read_text() or "near=(" in f.read_text()]
+    assert users, "no example demonstrates the spatial filters"
 def test_example_08_hardcodes_an_endpoint_that_is_not_in_the_catalogue():
     """``query_url()`` would let it use the SDK's UA, errors and paging."""
     source = (EXAMPLES / "08_situation_report.py").read_text()
@@ -1185,13 +1183,12 @@ def test_example_08_hardcodes_an_endpoint_that_is_not_in_the_catalogue():
         wcc_gis.info("nz-searise")
 
 
-def test_example_09_hardcodes_units_that_example_05_says_never_to_hardcode():
-    dashboard = (EXAMPLES / "09_live_dashboard.py").read_text()
-    assert 'unit = "m³/s" if g["measurement"] == "Flow" else "mm"' in dashboard
-    assert "hilltop_units" not in dashboard
-    assert "hilltop_units" in (EXAMPLES / "05_live_river_gauges.py").read_text()
-
-
+def test_no_example_hardcodes_hilltop_units():
+    """Units differ per measurement; assuming them is a 1000x error."""
+    needle = chr(109) + chr(179) + "/s"          # m<cubed>/s, without escapes
+    offenders = [f.name for f in sorted(EXAMPLES.glob("*.py"))
+                 if f'"{needle}" if' in f.read_text()]
+    assert offenders == [], f"hardcoded units in: {offenders}"
 def test_no_nearest_gauge_helper_exists():
     """08 sorts all 2787 gauges by squared degrees and checks freshness itself."""
     for name in ("hilltop_nearest", "nearest_gauge", "hilltop_latest"):

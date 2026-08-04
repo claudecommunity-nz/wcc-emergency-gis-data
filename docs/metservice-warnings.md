@@ -29,7 +29,7 @@ https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/Metservice_Wea
 - Geometry: `esriGeometryPolygon`
 - Max records per request: `1000`
 - Layer type: `Feature Layer`
-- Features: `6`
+- Features: `5`
 
 ## Use it
 

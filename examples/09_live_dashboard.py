@@ -139,10 +139,13 @@ def read_gauges():
                 "series": [r["value"] for r in readings],
                 "latest": readings[-1]["value"],
                 "at": readings[-1]["time"],
+                # Units come off the reading. Hardcoding them is how flow ends
+                # up labelled l/s when the server says m³/sec.
+                "units": readings[-1].get("units") or "",
             })
         except Exception:                             # noqa: BLE001
             out.append({"label": label, "measurement": measurement,
-                        "series": [], "latest": None, "at": None})
+                        "series": [], "latest": None, "at": None, "units": ""})
     return out
 
 
@@ -227,8 +230,8 @@ def render(feeds, frame, started, interval, width):
             change = series[-1] - series[-12]
             trend = (f"{GREEN}▲{RESET}" if change > 0.01 else
                      f"{BLUE}▼{RESET}" if change < -0.01 else f"{GREY}={RESET}")
-        unit = "m³/s" if g["measurement"] == "Flow" else "mm"
-        out.append(f"  {g['label']:<26} {BOLD}{g['latest']:>9,.2f}{RESET} {unit:<5} "
+        unit = g["units"]
+        out.append(f"  {g['label']:<26} {BOLD}{g['latest']:>9,.2f}{RESET} {unit:<7} "
                    f"{trend} {sparkline(series)} {DIM}{len(series)} pts/6h{RESET}")
     if gauges.error:
         out.append(f"  {RED}{gauges.error}{RESET}")

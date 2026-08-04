@@ -33,7 +33,7 @@ https://graphs.gw.govt.nz/envmon?view=graph&collection=Rainfall&site=Berhampore%
 - Kind: `web`
 - Verification: page loads, but that does not prove the data is still published there
 - Layer type: `Feature Layer`
-- Features: `2`
+- Features: `47`
 
 ## Use it
 
