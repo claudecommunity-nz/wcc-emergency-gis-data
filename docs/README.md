@@ -20,12 +20,12 @@ wcc_gis.features('tsunami-evacuation-zones', limit=5)   # rows in WGS84
 |---|---|---|---:|---|
 | [`coastal-inundation-medium`](coastal-inundation-medium.md) | Medium Coastal Inundation Hazard (Proposed District Plan) | Coastal Inundation | 3 | live |
 | [`coastal-inundation-high`](coastal-inundation-high.md) | High Coastal Inundation Hazard (Proposed District Plan) | Coastal Inundation | 2 | live |
-| [`stream-corridor`](stream-corridor.md) | Stream Corridor Flood Zone (Proposed District Plan) | Flood data | 17 | live |
-| [`overland-flowpath`](overland-flowpath.md) | Overland Flowpath (Proposed District Plan) | Flood data | 17 | live |
-| [`ponding-areas`](ponding-areas.md) | Ponding Inundation Area (Proposed District Plan) | Flood data | 17 | live |
+| [`stream-corridor`](stream-corridor.md) | Stream Corridor Flood Zone (Proposed District Plan) | Flood data | — | live |
+| [`overland-flowpath`](overland-flowpath.md) | Overland Flowpath (Proposed District Plan) | Flood data | — | live |
+| [`ponding-areas`](ponding-areas.md) | Ponding Inundation Area (Proposed District Plan) | Flood data | — | live |
 | [`flood-depths`](flood-depths.md) | Wellington City Modelled Flood Depths | Flood data | — | live |
-| [`landslide-features`](landslide-features.md) | Landslide Morphology: Geomorphic Features (GNS SLIDE) | Landslides | 55734 | live |
-| [`landslide-process`](landslide-process.md) | Landslide Morphology: Geomorphic Process (GNS SLIDE) | Landslides | 6401 | live |
+| [`landslide-features`](landslide-features.md) | Landslide Morphology: Geomorphic Features (GNS SLIDE) | Landslides | — | live |
+| [`landslide-process`](landslide-process.md) | Landslide Morphology: Geomorphic Process (GNS SLIDE) | Landslides | — | live |
 | [`landslide-materials`](landslide-materials.md) | Landslide Morphology: Interpreted Materials (GNS SLIDE) | Landslides | 9215 | live |
 | [`earthquake-prone-buildings`](earthquake-prone-buildings.md) | Earthquake-Prone Building Locations | Earthquake Hazard data | 480 | live |
 | [`tsunami-evacuation-zones`](tsunami-evacuation-zones.md) | Tsunami Evacuation Zones (Wellington City) | Earthquake Hazard data | 19 | live |
@@ -41,6 +41,8 @@ wcc_gis.features('tsunami-evacuation-zones', limit=5)   # rows in WGS84
 | [`footpaths`](footpaths.md) | Footpaths | Other useful data | 8130 | live |
 | [`parks-tracks`](parks-tracks.md) | Parks Tracks | Other useful data | 1593 | live |
 | [`tree-cover`](tree-cover.md) | Tree Cover | Other useful data | 160137 | live |
+| [`emergency-water-tanks`](emergency-water-tanks.md) | Emergency Water Tank Locations (WCC) | Emergency Management | 45 | live |
+| [`emergency-routes`](emergency-routes.md) | Post-Quake Emergency Routes (WCC) | Emergency Management | 429 | live |
 
 ## Greater Wellington Regional Council
 
@@ -79,6 +81,8 @@ wcc_gis.features('tsunami-evacuation-zones', limit=5)   # rows in WGS84
 | [`tsunami-zones-regional`](tsunami-zones-regional.md) | Tsunami Evacuation Zones (Wellington Region, 2019) | Earthquake Hazard data | 60 | live |
 | [`active-faults`](active-faults.md) | NZ Active Faults (1:250k) | Earthquake Hazard data | 10281 | live |
 | [`soil-classification-regional`](soil-classification-regional.md) | Soil Classification (Regional) | Earthquake Hazard data | 4719 | no link |
+| [`community-emergency-hubs`](community-emergency-hubs.md) | Community Emergency Hubs (WREMO) | Emergency Management | 126 | live |
+| [`water-network-faults`](water-network-faults.md) | Wellington Water Network Faults (live) | Lifelines | 1509 | live |
 
 ## National
 
@@ -95,5 +99,8 @@ wcc_gis.features('tsunami-evacuation-zones', limit=5)   # rows in WGS84
 | [`metservice-warnings`](metservice-warnings.md) | MetService Weather Warnings (CAP) | — | 5 | live |
 | [`nzta-warnings`](nzta-warnings.md) | NZTA Highway Warnings | — | — | live |
 | [`shaking-layers`](shaking-layers.md) | GNS ShakingLayers (Ground Motion) | — | — | live |
+| [`deprivation-2023`](deprivation-2023.md) | NZ Index of Deprivation 2023 (SA1) | Population | 32746 | live |
+| [`nema-cap-alerts`](nema-cap-alerts.md) | NEMA Emergency Mobile Alert polygons (CAP) | Emergency Management | 108 | live |
+| [`electricity-outages`](electricity-outages.md) | National electricity outages (NEMA) | Lifelines | 42 | live |
 | [`coastal-flood-1pct-aep`](coastal-flood-1pct-aep.md) | NZ 1% AEP extreme sea-level flooding (NIWA, Paulik et al. 2023) | Coastal Inundation | — |  |
 

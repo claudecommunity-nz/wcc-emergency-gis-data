@@ -1,0 +1,92 @@
+{
+  "_comment": "Datasets promoted to first-class alongside the spreadsheet's own. These are NOT from the WCC spreadsheet — they were researched, verified, and judged operationally important enough that attendees should reach them by id like anything else. Each entry carries identity only; the ENDPOINT is read from sources-supplementary.json via supplementary_key, so there is exactly one verified copy of every URL. They carry source_row: null, which is how scripts/verify_catalogue.py knows to reconcile only the 67 spreadsheet records against the sheet.",
+  "datasets": [
+    {
+      "id": "deprivation-2023",
+      "display_name": "NZ Index of Deprivation 2023 (SA1)",
+      "description": "Socioeconomic deprivation by Statistical Area 1 — decile 1 (least deprived) to 10 (most), plus the underlying score. 32,746 polygons nationally, 1,936 intersecting Wellington City. The hazard layers say where; this says who.",
+      "scope": "national",
+      "authority": "University of Otago / Stats NZ geographies",
+      "theme": "population",
+      "theme_label": "Population",
+      "prepared_by": "University of Otago",
+      "year": "2023",
+      "coverage": "National, by SA1",
+      "supplementary_key": "nz_deprivation_2023",
+      "layer": 0
+    },
+    {
+      "id": "community-emergency-hubs",
+      "display_name": "Community Emergency Hubs (WREMO)",
+      "description": "The 126 places people are told to go after a major event — schools, halls and community centres that neighbourhoods self-organise around. Operational, not planning.",
+      "scope": "regional",
+      "authority": "Wellington Region Emergency Management Office",
+      "theme": "emergency_management",
+      "theme_label": "Emergency Management",
+      "prepared_by": "WREMO",
+      "coverage": "Wellington Region",
+      "supplementary_key": "community_emergency_hubs"
+    },
+    {
+      "id": "emergency-water-tanks",
+      "display_name": "Emergency Water Tank Locations (WCC)",
+      "description": "The 45 community water tanks Wellington City would rely on once the reticulated supply fails. Pairs with the water network fault feed.",
+      "scope": "wcc",
+      "authority": "Wellington City Council",
+      "theme": "emergency_management",
+      "theme_label": "Emergency Management",
+      "prepared_by": "WCC",
+      "coverage": "Wellington City",
+      "supplementary_key": "wcc_emergency_water_tanks"
+    },
+    {
+      "id": "emergency-routes",
+      "display_name": "Post-Quake Emergency Routes (WCC)",
+      "description": "429 road segments in the order Wellington City intends to reopen them after a major earthquake. The closest thing the catalogue has to an operational response plan.",
+      "scope": "wcc",
+      "authority": "Wellington City Council",
+      "theme": "emergency_management",
+      "theme_label": "Emergency Management",
+      "prepared_by": "WCC",
+      "coverage": "Wellington City",
+      "supplementary_key": "wcc_emergency_routes",
+      "licence_note": "WCC ask to be consulted before reuse — see sources-supplementary.json."
+    },
+    {
+      "id": "water-network-faults",
+      "display_name": "Wellington Water Network Faults (live)",
+      "description": "Open fault and repair jobs across the Wellington Water network — live, and large. Where the pipes are broken right now.",
+      "scope": "regional",
+      "authority": "Wellington Water",
+      "theme": "lifelines",
+      "theme_label": "Lifelines",
+      "prepared_by": "Wellington Water",
+      "coverage": "Wellington Region",
+      "supplementary_key": "wellington_water_faults"
+    },
+    {
+      "id": "nema-cap-alerts",
+      "display_name": "NEMA Emergency Mobile Alert polygons (CAP)",
+      "description": "The actual broadcast areas of Emergency Mobile Alerts, as CAP polygons. What was sent, to which ground.",
+      "scope": "national",
+      "authority": "National Emergency Management Agency",
+      "theme": "emergency_management",
+      "theme_label": "Emergency Management",
+      "prepared_by": "NEMA",
+      "coverage": "National",
+      "supplementary_key": "nema_cap_alerts"
+    },
+    {
+      "id": "electricity-outages",
+      "display_name": "National electricity outages (NEMA)",
+      "description": "Live outage points aggregated across the lines companies — the national view of who has no power.",
+      "scope": "national",
+      "authority": "National Emergency Management Agency",
+      "theme": "lifelines",
+      "theme_label": "Lifelines",
+      "prepared_by": "NEMA",
+      "coverage": "National",
+      "supplementary_key": "nema_electricity_outages"
+    }
+  ]
+}

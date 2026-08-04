@@ -182,8 +182,14 @@ def test_catalogue_top_level_keys():
 
 
 def test_catalogue_counts():
+    """The scope counts describe the spreadsheet's three blocks only.
+
+    Promoted datasets (data/extra-datasets.json) are counted separately, so the
+    reconciliation against the sheet stays exactly 67.
+    """
     assert wcc_gis.catalogue()["counts"] == {
-        "total": 67, "wcc": 23, "regional": 33, "national": 11}
+        "total": 74, "from_spreadsheet": 67, "promoted": 7,
+        "wcc": 23, "regional": 33, "national": 11}
 
 
 def test_dataset_record_keys_always_present():
@@ -198,9 +204,10 @@ def test_dataset_record_keys_always_present():
 
 def test_dataset_record_keys_sometimes_absent():
     """The optional half. Counts pinned so a catalogue rebuild is visible."""
-    records = wcc_gis.datasets()
+    records = [r for r in wcc_gis.datasets() if r.get("from_spreadsheet")]
     present = lambda key: sum(key in r for r in records)  # noqa: E731
     assert len(records) == 67
+    assert len(wcc_gis.datasets()) == 74      # + the promoted ones
     assert present("host") == 66
     assert present("name_note") == 19
     for key in ("service_path", "server_type", "layer_id"):
@@ -233,8 +240,13 @@ def test_theme_is_nullable_so_sorting_themes_raises():
 
 def test_link_type_domain():
     from collections import Counter
-    counts = Counter(r["link_type"] for r in wcc_gis.datasets())
-    assert counts == {"arcgis_rest": 56, "arcgis_portal": 5, "web": 5, None: 1}
+    sheet = [r for r in wcc_gis.datasets() if r.get("from_spreadsheet")]
+    assert Counter(r["link_type"] for r in sheet) == {
+        "arcgis_rest": 56, "arcgis_portal": 5, "web": 5, None: 1}
+    # Every promoted dataset is a plain ArcGIS layer by construction.
+    promoted = [r for r in wcc_gis.datasets() if not r.get("from_spreadsheet")]
+    assert {r["link_type"] for r in promoted} == {"arcgis_rest"}
+    assert len(promoted) == 7
 
 
 def test_get_returns_the_live_record_not_a_copy():
@@ -261,16 +273,18 @@ def test_name_is_never_none():
 
 
 def test_search_filters():
-    assert len(wcc_gis.search()) == 67
-    assert len(wcc_gis.search(scope="wcc")) == 23
-    # 38 feature layers, not the 56 arcgis_rest rows: rasters and group layers
-    # are excluded, and the researched endpoints are included.
-    assert len(wcc_gis.search(queryable=True)) == 38
-    assert len(wcc_gis.ids(queryable=True)) == 38
+    assert len(wcc_gis.search()) == 74
+    assert len(wcc_gis.search(scope="wcc")) == 25          # 23 sheet + 2 promoted
+    # Feature layers, not the 56 arcgis_rest rows: rasters and group layers are
+    # excluded, researched endpoints included, plus the 7 promoted datasets.
+    assert len(wcc_gis.search(queryable=True)) == 45
+    assert len(wcc_gis.ids(queryable=True)) == 45
     assert len(wcc_gis.search(raster=True)) == 25
     for rescued in ("beach-exposure", "soil-classification-regional",
                     "coastal-hinterland", "river-levels-viewer"):
         assert rescued in wcc_gis.ids(queryable=True), rescued
+    for promoted in ("deprivation-2023", "emergency-routes", "water-network-faults"):
+        assert promoted in wcc_gis.ids(queryable=True), promoted
     assert [r["id"] for r in wcc_gis.search("tsunami")] == [
         "tsunami-evacuation-zones", "tsunami-hazard-overlay", "tsunami-zones-regional"]
 
@@ -1054,8 +1068,10 @@ def test_hilltop_sites_default_drops_gauges_without_coordinates():
     """Docstring says "Every telemetry gauge". It omits 552 of them."""
     with_coords = wcc_gis.hilltop_sites()
     everything = wcc_gis.hilltop_sites(with_coordinates=False)
-    assert len(with_coords) == 2787
-    assert len(everything) == 3339
+    # Not an exact count: the council adds gauges, and a suite that breaks when
+    # they do is telling you about their roadmap, not about this code.
+    assert 2700 < len(with_coords) < 3000
+    assert 3200 < len(everything) < 3600
     assert sum(s["lat"] is None for s in everything) == 552
 
 

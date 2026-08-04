@@ -17,7 +17,12 @@ wb = openpyxl.load_workbook(
     HERE / "data" / "source" / "wcc-emergency-management-gis-datasets-overview.xlsx")
 ws = wb.worksheets[0]
 cat = json.loads((HERE / "catalogue.json").read_text())
-by_row = {r["source_row"]: r for r in cat["datasets"]}
+# Only the spreadsheet's own records are reconciled against the sheet. Promoted
+# datasets (data/extra-datasets.json) carry source_row: None and are skipped —
+# they have no row to match, and including them would break the row accounting.
+sheet_records = [r for r in cat["datasets"] if r.get("source_row") is not None]
+promoted = len(cat["datasets"]) - len(sheet_records)
+by_row = {r["source_row"]: r for r in sheet_records}
 
 fails, warns = [], []
 
@@ -113,42 +118,54 @@ for row, rec in sorted(by_row.items()):
                          f"source is row {found[0]}={found[1]!r}")
 
 # ---- 4. Structural invariants ----------------------------------------------
-ids = [r["id"] for r in cat["datasets"]]
+ids = [r["id"] for r in cat["datasets"]]   # uniqueness spans both kinds
 if len(set(ids)) != len(ids):
     fails.append("duplicate ids")
 if cat["counts"]["total"] != len(cat["datasets"]):
     fails.append("counts.total disagrees with array length")
+if cat["counts"].get("promoted", 0) != promoted:
+    fails.append(f"counts.promoted says {cat['counts'].get('promoted')} but "
+                 f"{promoted} records have no source_row")
 for scope in ("wcc", "regional", "national"):
-    actual = sum(1 for r in cat["datasets"] if r["scope"] == scope)
+    actual = sum(1 for r in sheet_records if r["scope"] == scope)
     if cat["counts"][scope] != actual:
         fails.append(f"counts.{scope} {cat['counts'][scope]} != {actual}")
 
 # rows must be strictly increasing and scopes contiguous
-rows_seen = [r["source_row"] for r in cat["datasets"]]
+rows_seen = [r["source_row"] for r in sheet_records]
 if rows_seen != sorted(rows_seen):
     fails.append("records not in sheet order")
 
 # ---- 5. ArcGIS parse round-trips --------------------------------------------
-for rec in cat["datasets"]:
+for rec in sheet_records:
     if rec["link_type"] != "arcgis_rest":
         continue
-    rebuilt = rec["service_root"]
-    if rec["layer_id"] is not None:
-        rebuilt += f"/{rec['layer_id']}"
+    # Recompute from the URL rather than trusting service_root: build_site_data
+    # overwrites that field with the resolved endpoint for datasets whose
+    # spreadsheet link was wrong, so it is enrichment, not conversion output.
+    import re as _re
+    m = _re.match(r"^(?P<root>https?://.*?/(?:Map|Feature|Image)Server)(?:/(?P<layer>\d+))?/?$",
+                  rec["url"] or "")
+    if not m:
+        fails.append(f"{rec['id']}: url is not a recognisable ArcGIS endpoint")
+        continue
+    rebuilt = m.group("root")
+    if m.group("layer") is not None:
+        rebuilt += f"/{m.group('layer')}"
     if rebuilt.rstrip("/") != rec["url"].rstrip("/"):
         fails.append(f"{rec['id']}: parsed parts don't rebuild url\n"
                      f"    {rebuilt}\n    {rec['url']}")
-    if not rec["service_root"].endswith(rec["server_type"]):
-        fails.append(f"{rec['id']}: server_type not at end of service_root")
+    if not m.group("root").endswith(rec["server_type"]):
+        fails.append(f"{rec['id']}: server_type not at end of the URL")
 
 # ---- 6. Warnings (not correctness failures) ---------------------------------
-for rec in cat["datasets"]:
+for rec in sheet_records:
     if not rec["url"]:
         warns.append(f"{rec['id']} ({rec['name']}): no url")
     if not rec["description"]:
         warns.append(f"{rec['id']} ({rec['name']}): no description")
 multiline = [(r["source_row"], norm(ws.cell(row=r["source_row"], column=9).value))
-             for r in cat["datasets"]
+             for r in sheet_records
              if ws.cell(row=r["source_row"], column=9).value
              and "\n" in str(ws.cell(row=r["source_row"], column=9).value)]
 if multiline:
@@ -158,7 +175,8 @@ if multiline:
 print(f"theme/cross-ref rows classified: {len(THEME_TEXT)}")
 for r, t in sorted(THEME_TEXT):
     print(f"    row {r}: {t}")
-print(f"\nrecords checked: {len(by_row)}")
+print(f"\nrecords checked: {len(by_row)} from the spreadsheet "
+      f"(+{promoted} promoted, not reconciled)")
 print(f"FAILURES: {len(fails)}")
 for f in fails:
     print("  ✗", f)

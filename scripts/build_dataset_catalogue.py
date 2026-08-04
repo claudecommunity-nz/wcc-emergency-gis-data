@@ -23,6 +23,8 @@ HERE = Path(__file__).resolve().parent.parent
 SOURCE = HERE / "data" / "source" / "wcc-emergency-management-gis-datasets-overview.xlsx"
 OUTPUT = HERE / "catalogue.json"
 NAMES = HERE / "data" / "dataset-names.json"
+EXTRAS = HERE / "data" / "extra-datasets.json"
+SUPPLEMENTARY = HERE / "data" / "sources-supplementary.json"
 
 # Row at which each scope block's header sits; data runs until the next block.
 SCOPES = [
@@ -204,6 +206,51 @@ def build():
         notes.append(f"No curated identity for rows: {', '.join(unnamed)} "
                      f"(id derived from the spreadsheet wording).")
 
+    # Researched datasets that are not in the spreadsheet but matter enough to be
+    # addressable like anything else. source_row stays None, which is how
+    # verify_catalogue.py knows to reconcile only the sheet's own records.
+    if EXTRAS.exists():
+        supp = (json.loads(SUPPLEMENTARY.read_text()).get("extra", {})
+                if SUPPLEMENTARY.exists() else {})
+        for extra in json.loads(EXTRAS.read_text())["datasets"]:
+            source = supp.get(extra["supplementary_key"])
+            if source is None:
+                raise SystemExit(
+                    f"{extra['id']}: no '{extra['supplementary_key']}' in "
+                    f"sources-supplementary.json — that file holds the verified "
+                    f"endpoints, so the key must match.")
+            url = source.get("endpoint") or source.get("base_url")
+            # A service publishing several layers cannot resolve itself; the
+            # promotion says which one it means.
+            layer = extra.get("layer", source.get("layer"))
+            if url and layer is not None and not url.rstrip("/").split("/")[-1].isdigit():
+                url = f"{url.rstrip('/')}/{layer}"
+            if not url or "rest/services" not in url:
+                raise SystemExit(
+                    f"{extra['id']}: {extra['supplementary_key']} has no ArcGIS "
+                    f"endpoint to promote ({url!r}).")
+            record = {
+                "id": extra["id"], "scope": extra["scope"],
+                "authority": extra["authority"], "theme": extra.get("theme"),
+                "theme_label": extra.get("theme_label"),
+                "source_number": None, "source_row": None,
+                "name": extra["display_name"], "display_name": extra["display_name"],
+                "description": extra.get("description"),
+                "prepared_for": extra.get("prepared_for"),
+                "prepared_by": extra.get("prepared_by"),
+                "year": extra.get("year"), "coverage": extra.get("coverage"),
+                "url": url, "link_label": None, "inherited_fields": [],
+                "from_spreadsheet": False,
+                "supplementary_key": extra.get("supplementary_key"),
+            }
+            if extra.get("licence_note"):
+                record["licence_note"] = extra["licence_note"]
+            record.update(parse_link(url))
+            datasets.append(record)
+
+    for record in datasets:
+        record.setdefault("from_spreadsheet", True)
+
     duplicates = [k for k, n in Counter(r["id"] for r in datasets).items() if n > 1]
     if duplicates:
         raise SystemExit(f"Ids must be unique; duplicated: {duplicates}")
@@ -238,7 +285,13 @@ def build():
         ),
         "counts": {
             "total": len(datasets),
-            **{scope["key"]: sum(1 for r in datasets if r["scope"] == scope["key"])
+            "from_spreadsheet": sum(1 for r in datasets if r.get("from_spreadsheet")),
+            "promoted": sum(1 for r in datasets if not r.get("from_spreadsheet")),
+            # The three scope counts describe the spreadsheet's own blocks, so
+            # they exclude promoted datasets — that is what verify_catalogue
+            # reconciles against the sheet.
+            **{scope["key"]: sum(1 for r in datasets
+                                 if r["scope"] == scope["key"] and r.get("from_spreadsheet"))
                for scope in SCOPES},
         },
         "field_notes": {

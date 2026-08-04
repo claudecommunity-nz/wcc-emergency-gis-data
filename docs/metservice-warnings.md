@@ -114,10 +114,10 @@ Trimmed from the saved sample ([`data/samples/metservice-warnings.json`](../data
   "maxRecordCount": 1000,
   "currentVersion": 12,
   "extent": {
-    "xmin": 18796518.65942583,
-    "ymin": -5756823.57896843,
-    "xmax": 19571302.315347016,
-    "ymax": -4732420.380025045,
+    "xmin": 19114113.16665904,
+    "ymin": -5363408.16925585,
+    "xmax": 19689968.892532643,
+    "ymax": -4679075.0777887115,
     "spatialReference": {
       "wkid": 102100,
       "latestWkid": 3857
