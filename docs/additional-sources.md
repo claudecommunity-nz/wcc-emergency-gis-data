@@ -37,20 +37,20 @@ Four things worth knowing before anything else:
 
 ## Alerts & emergency management
 
-| Source | Endpoint | Notes |
+| Source | Notes | Endpoint |
 |---|---|---|
-| NEMA Emergency Mobile Alert history | `services5.arcgis.com/cJn6oR1QqErYBL5d/…/NZ_CAP_Alerts_(Read_only)/FeatureServer/0` | 108 records, live + historic (filter on `historic`). The actual cell-broadcast polygons. |
-| NEMA national electricity outages | `…cJn6oR1QqErYBL5d/…/electricity_outages_read_only/FeatureServer/0` | 18 distributors incl. Wellington Electricity; customer counts; near-real-time. |
-| NEMA CDEM group boundaries | `…cJn6oR1QqErYBL5d/…/CDEM_Group_Boundaries/FeatureServer/0` | Which CDEM group is responsible at any point. |
-| NEMA national tsunami evacuation zones | `tiles.arcgis.com/tiles/cJn6oR1QqErYBL5d/…/aotearoa_nz_tsunami_evacuation_zones/VectorTileServer` | National vector tiles, republished 2026-05. Complements the region-only layer here. |
-| Community Emergency Hubs (GWRC/WREMO) | `mapping.gw.govt.nz/arcgis/rest/services/GW/Emergencies_P/MapServer/2` | 126 hubs. Layers 1–6 of the same service: ambulance, fire, hospitals, medical centres, police. **CC BY-NC-ND 4.0.** Paginate. |
-| Hubs with activation-guide PDFs | `services1.arcgis.com/H0o1MSouS8mlA3T1/…/Community_Emergency_Hubs_in_Wellington/FeatureServer/0` | Upper Hutt copy; `Link` field deep-links each hub's guide on getprepared.nz. |
-| GWRC live incident areas | `services2.arcgis.com/RS7BXJAO6ksvblJm/…/GWRC_EM_Incident_Areas_Layer_View/FeatureServer/0` | Populated during activations — near-empty in peacetime, by design. |
-| WREMO priority roads / URM buildings | same org: `Wairarapa_Priority_1/2/3_Roads_(WREMO)`, `WgtnRegion_EQ_URM_Sts` | Post-event road reopening priorities; 568 unreinforced-masonry buildings. |
-| FENZ live fires + fire season | `utility.arcgis.com/usrsvcs/servers/b381ba9bdd4046c2b71a6b1a1e39da78/rest/services/FENZ/MapServer` | Active fires, 2,597 burn permits, season-status polygons. Behind checkitsalright.nz. |
-| FENZ fire danger API | `checkitsalright.nz/api/v1/station/{lng}/{lat}` | Point → nearest fire-weather station + daily rating. Risk payloads empty in winter. |
-| FENZ national incident CSVs | data.govt.nz, package `fire-and-emergency-new-zealand-incident-data` | 8 years, CAD-sourced, **CC-BY 4.0**. No coordinates — geocode via Suburb + TLA. |
-| NEMA base-data org (`nzemgeo`) | `services.arcgis.com/XTtANUDT8Va4DLwI/…/{SERVICE}/FeatureServer/0` | 460 items: St John stations (224), Coastguard (62), LandSAR (64), surf lifesaving (150), police (339), historic CD declarations 1967–2017 (212), places of worship (2,593), 250 m population grid, Survey123 rapid-building-assessment schemas. |
+| NEMA Emergency Mobile Alert history | 108 records, live + historic (filter on `historic`). The actual cell-broadcast polygons. | `services5.arcgis.com/cJn6oR1QqErYBL5d/…/NZ_CAP_Alerts_(Read_only)/FeatureServer/0` |
+| NEMA national electricity outages | 18 distributors incl. Wellington Electricity; customer counts; near-real-time. | `…cJn6oR1QqErYBL5d/…/electricity_outages_read_only/FeatureServer/0` |
+| NEMA CDEM group boundaries | Which CDEM group is responsible at any point. | `…cJn6oR1QqErYBL5d/…/CDEM_Group_Boundaries/FeatureServer/0` |
+| NEMA national tsunami evacuation zones | National vector tiles, republished 2026-05. Complements the region-only layer here. | `tiles.arcgis.com/tiles/cJn6oR1QqErYBL5d/…/aotearoa_nz_tsunami_evacuation_zones/VectorTileServer` |
+| Community Emergency Hubs (GWRC/WREMO) | 126 hubs. Layers 1–6 of the same service: ambulance, fire, hospitals, medical centres, police. **CC BY-NC-ND 4.0.** Paginate. | `mapping.gw.govt.nz/arcgis/rest/services/GW/Emergencies_P/MapServer/2` |
+| Hubs with activation-guide PDFs | Upper Hutt copy; `Link` field deep-links each hub's guide on getprepared.nz. | `services1.arcgis.com/H0o1MSouS8mlA3T1/…/Community_Emergency_Hubs_in_Wellington/FeatureServer/0` |
+| GWRC live incident areas | Populated during activations — near-empty in peacetime, by design. | `services2.arcgis.com/RS7BXJAO6ksvblJm/…/GWRC_EM_Incident_Areas_Layer_View/FeatureServer/0` |
+| WREMO priority roads / URM buildings | Post-event road reopening priorities; 568 unreinforced-masonry buildings. | same org: `Wairarapa_Priority_1/2/3_Roads_(WREMO)`, `WgtnRegion_EQ_URM_Sts` |
+| FENZ live fires + fire season | Active fires, 2,597 burn permits, season-status polygons. Behind checkitsalright.nz. | `utility.arcgis.com/usrsvcs/servers/b381ba9bdd4046c2b71a6b1a1e39da78/rest/services/FENZ/MapServer` |
+| FENZ fire danger API | Point → nearest fire-weather station + daily rating. Risk payloads empty in winter. | `checkitsalright.nz/api/v1/station/{lng}/{lat}` |
+| FENZ national incident CSVs | 8 years, CAD-sourced, **CC-BY 4.0**. No coordinates — geocode via Suburb + TLA. | data.govt.nz, package `fire-and-emergency-new-zealand-incident-data` |
+| NEMA base-data org (`nzemgeo`) | 460 items: St John stations (224), Coastguard (62), LandSAR (64), surf lifesaving (150), police (339), historic CD declarations 1967–2017 (212), places of worship (2,593), 250 m population grid, Survey123 rapid-building-assessment schemas. | `services.arcgis.com/XTtANUDT8Va4DLwI/…/{SERVICE}/FeatureServer/0` |
 
 Also: **WCC's Emergency Assistance Centres view**
 (`WCC_Emergency_Assistance_Centres_(EACs)_VIEW` on the WCC org) is published but
