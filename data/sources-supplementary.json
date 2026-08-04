@@ -217,7 +217,7 @@
       "auth": "none",
       "licence": "CC BY-NC-ND 4.0 — the one restrictive licence here; fine for a hackathon, flag before productising",
       "verified": true,
-      "gotcha": "Paginate — the layer sets exceededTransferLimit at default page size. Facility metadata is a few years stale (pre-2022 DHB names) though geometry is sound. An Upper Hutt copy (services1.arcgis.com/H0o1MSouS8mlA3T1 → Community_Emergency_Hubs_in_Wellington) adds a Link field to each hub's activation-guide PDF.",
+      "gotcha": "Paginate — the layer sets exceededTransferLimit at default page size. Facility metadata is a few years stale (pre-2022 DHB names) though geometry is sound. An Upper Hutt copy (services1.arcgis.com/H0o1MSouS8mlA3T1 → Community_Emergency_Hubs_in_Wellington, 127 hubs) carries a Link field of per-hub guide PDFs, but those URLs now 404 — WREMO consolidated them into one regional hub guide: https://www.wremo.nz/assets/Hub-Guides/Regional-Hub-Guide-2025/Wellington-Region-Hub-Guide-July-2025.pdf",
       "found_via": "hackathon research sweep, verified 2026-08-04"
     },
     "wcc_emergency_water_tanks": {
