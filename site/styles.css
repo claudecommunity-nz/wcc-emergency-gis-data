@@ -518,3 +518,48 @@ table.status button {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+
+/* ------------------------------------------------------------- monitor */
+
+.mon-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+
+.mon-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+             gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 18px; }
+.mon-tile { background: var(--card); padding: 11px 14px; }
+.mon-tile-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+                  text-transform: uppercase; color: var(--ink-3); }
+.mon-tile-value { font-family: var(--mono); font-size: 26px; font-variant-numeric: tabular-nums;
+                  line-height: 1.15; margin-top: 2px; }
+.mon-tile-note { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+
+.mon-chart { width: 100%; height: auto; display: block; background: var(--card); }
+.mon-legend { display: flex; gap: 16px; margin-top: 6px; font-family: var(--mono);
+              font-size: 11px; color: var(--ink-2); }
+.mon-legend-item { display: flex; align-items: center; gap: 6px; }
+.mon-swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+
+.mon-sources { display: flex; flex-direction: column; }
+.mon-source { display: grid; grid-template-columns: 82px minmax(0, 1fr) 62px 74px auto;
+              gap: 10px; align-items: center; padding: 6px 0;
+              border-bottom: 1px solid var(--paper-2); }
+.mon-state { font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+.mon-glyph { font-size: 10px; }
+.mon-name { min-width: 0; }
+.mon-id { font-family: var(--mono); font-size: 11px; color: var(--ink-3); display: block; }
+.mon-title { font-family: var(--cond); font-size: 14px; display: block;
+             overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mon-uptime, .mon-latency { font-family: var(--mono); font-size: 12px;
+                            font-variant-numeric: tabular-nums; text-align: right; }
+
+/* Each cell is one sample; a 2px surface gap keeps adjacent fills apart. */
+.mon-strip { display: flex; gap: 2px; }
+.mon-cell { width: 4px; height: 16px; display: block; border-radius: 1px; }
+.mon-cell.empty { background: var(--paper-2); }
+
+.mon-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mon-table th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+                text-transform: uppercase; color: var(--ink-3); text-align: left;
+                border-bottom: 1px solid var(--rule); padding: 5px 10px 5px 0; font-weight: 500; }
+.mon-table td { padding: 4px 10px 4px 0; border-bottom: 1px solid var(--paper-2); }
+.mon-table td.mon-id { font-family: var(--mono); font-size: 12px; }

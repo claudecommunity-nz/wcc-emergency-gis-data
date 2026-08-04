@@ -779,6 +779,15 @@ async function boot() {
   }
   $("#search").addEventListener("input", renderList);
   $("#check-all").addEventListener("click", checkAll);
+  $("#monitor").addEventListener("click", () => {
+    MonitorView.render($("#record"), DATA.datasets);
+  });
+  // Redraw the monitor as samples land, but only while it is the visible view.
+  document.addEventListener("monitor:sample", () => {
+    if ($("#record").querySelector(".mon-tiles")) {
+      MonitorView.render($("#record"), DATA.datasets);
+    }
+  });
 
   renderList();
   const wanted = location.hash.slice(1);
