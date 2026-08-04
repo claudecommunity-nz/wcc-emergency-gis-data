@@ -12,6 +12,8 @@ wcc_gis.features('tsunami-evacuation-zones', limit=5)   # rows in WGS84
 
 **[Live telemetry](live-telemetry.md)** — river level, flow and rainfall from Greater Wellington's Hilltop server. Not in the spreadsheet, and the only real-time regional feed here.
 
+**[Additional sources](additional-sources.md)** — 60+ verified feeds for the hackathon: emergency alerts, power and water outages, GeoNet's live tsunami gauges, transport status, population layers — plus the dead ends already ruled out.
+
 ## Wellington City Council
 
 | id | Dataset | Theme | Features | Status |

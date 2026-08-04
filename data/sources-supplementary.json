@@ -164,6 +164,151 @@
       "verified": true,
       "gotcha": "Do NOT use the Hub bulk download - the national GeoJSON exceeds 2 GB. Always filter with a where clause on SLR/REGC2023 plus a bounding box. Bay of Plenty is excluded from the national service and lives in its own.",
       "found_via": "subagent; independently re-verified 2026-08-03 (192,377 features, 21 scenarios)"
+    },
+    "em_hackathon_bundle": {
+      "name": "EM Impact Labs hackathon layer bundles (WCC + GWRC)",
+      "why": "WCC published a purpose-built bundle for the hackathon itself: 24 layers (soil, wind zones, tsunami evacuation, fault traces, liquefaction, coastal and stream inundation, overland flowpaths, transport) on one FeatureServer, plus a companion GW_Layers service with 6 GWRC hazard layers. Largely overlaps the datasets already in this catalogue, but it is the officially-blessed stack in one call.",
+      "endpoint": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/EM_Hackathon_WCC_Layers/FeatureServer",
+      "companion": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/GW_Layers/FeatureServer",
+      "auth": "none",
+      "verified": true,
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "nema_cap_alerts": {
+      "name": "NEMA Emergency Mobile Alert history (CAP polygons)",
+      "why": "Every Emergency Mobile Alert broadcast in NZ — live and historic — with the actual cell-broadcast target polygon. The authoritative 'has an official alert been issued over this area' layer. 108 records at verification: NEMA tsunami alerts, FENZ stay-inside notices, regional CDEM alerts. This is the feed behind the public map on getready.govt.nz, which itself blocks scripted clients.",
+      "endpoint": "https://services5.arcgis.com/cJn6oR1QqErYBL5d/arcgis/rest/services/NZ_CAP_Alerts_(Read_only)/FeatureServer/0",
+      "auth": "none",
+      "verified": true,
+      "gotcha": "Live and historic records share the layer — filter on the 'historic' field. The same NEMA org also serves CDEM_Group_Boundaries (which CDEM group owns any point) and national tsunami-evacuation-zone vector tiles.",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "nema_electricity_outages": {
+      "name": "NEMA national electricity outages (BETA)",
+      "why": "Near-real-time power outages aggregated across 18 lines companies — including Wellington Electricity and Powerco — with customer counts, planned/unplanned flags and restoration ETAs. One call gets the national picture; 94 live outages at verification, including a live Wellington Electricity job at Makara.",
+      "endpoint": "https://services5.arcgis.com/cJn6oR1QqErYBL5d/arcgis/rest/services/electricity_outages_read_only/FeatureServer/0",
+      "auth": "none",
+      "verified": true,
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "wellington_electricity_outages": {
+      "name": "Wellington Electricity outages (direct JSON)",
+      "why": "The distributor's own feed for Wellington City, Hutt Valley and Porirua: unplanned and planned outages with per-street coordinates, customers affected and ETA. Higher resolution than the NEMA aggregation for the target area.",
+      "base_url": "https://www.welectricity.co.nz/outages/getalloutages",
+      "protocol": "JSON",
+      "auth": "none",
+      "verified": true,
+      "gotcha": "The domain is welectricity.co.nz — wellingtonelectricity.co.nz does not resolve. A companion route /outages/getlvoutagedata is a property-level GeoJSON layer WEL switches on during major events; poll it, it is the high-resolution feed.",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "wellington_water_faults": {
+      "name": "Wellington Water live faults (Job Status Public View)",
+      "why": "1,509 open water/wastewater/stormwater jobs (876 in Wellington City at verification) fed near-real-time from Wellington Water's Maximo works system, with addresses, priorities and status descriptions.",
+      "endpoint": "https://services7.arcgis.com/2ECs938g489DMWjt/arcgis/rest/services/Job_Status_Public_View/FeatureServer/5",
+      "auth": "none",
+      "verified": true,
+      "gotcha": "The live layer is index 5, not 0. Two similarly named layers on the same org — Water_Outage_(View) and Drinking_Water_Notice_(View) — are dead (0 records since 2018-19); do not use them. Wellington Water's website is now tiakiwai.co.nz.",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "community_emergency_hubs": {
+      "name": "Community Emergency Hubs + emergency facilities (GWRC/WREMO)",
+      "why": "The WREMO hub network — 126 hubs region-wide, 36 in Wellington City — where communities coordinate after a disaster. The same Emergencies_P service also carries hospitals (13), medical centres (61), fire stations (32), police stations (11) and ambulance stations (5) on layers 1-6. Layers 7-24 are the hazard layers already in this catalogue.",
+      "endpoint": "https://mapping.gw.govt.nz/arcgis/rest/services/GW/Emergencies_P/MapServer/2",
+      "auth": "none",
+      "licence": "CC BY-NC-ND 4.0 — the one restrictive licence here; fine for a hackathon, flag before productising",
+      "verified": true,
+      "gotcha": "Paginate — the layer sets exceededTransferLimit at default page size. Facility metadata is a few years stale (pre-2022 DHB names) though geometry is sound. An Upper Hutt copy (services1.arcgis.com/H0o1MSouS8mlA3T1 → Community_Emergency_Hubs_in_Wellington, 127 hubs) carries a Link field of per-hub guide PDFs, but those URLs now 404 — WREMO consolidated them into one regional hub guide: https://www.wremo.nz/assets/Hub-Guides/Regional-Hub-Guide-2025/Wellington-Region-Hub-Guide-July-2025.pdf",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "wcc_emergency_water_tanks": {
+      "name": "WCC emergency water tanks",
+      "why": "45 emergency water storage tanks across Wellington City with owner, status, type and capacity in litres. Litres-per-suburb against population is a directly presentable resilience metric. Companions on the Wellington Water org: 21 community water stations and 37 alternative abstraction points (both static 2019 reference layers).",
+      "endpoint": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/Emergency_Water_Tank_Location/FeatureServer/0",
+      "auth": "none",
+      "licence": "CC-BY 3.0 NZ",
+      "verified": true,
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "wcc_emergency_routes": {
+      "name": "WCC emergency routes (post-disaster road reopening stages)",
+      "why": "429 road segments carrying wccReopStg — the staged order WCC plans to reopen roads after a major earthquake. Overlay against liquefaction and landslide layers to see which reopening stages are at risk. The most operationally specific Wellington layer found.",
+      "endpoint": "https://services1.arcgis.com/CPYspmTk3abe6d7i/arcgis/rest/services/Emergency_Routes/FeatureServer/0",
+      "auth": "none",
+      "licence": "Service metadata says 'Please consult WCC prior to use' — email before shipping anything public",
+      "verified": true,
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "geonet_api": {
+      "name": "GeoNet APIs (quakes, CAP alerts, intensity, strong motion, volcano)",
+      "why": "The primary 'what just happened' feeds: earthquake catalogue seconds after detection, CAP-format alerts, measured vs crowdsourced felt intensity, per-station PGA/PGV (173 strong-motion stations in the Wellington bbox), volcano alert levels and GNS news bulletins.",
+      "base_url": "https://api.geonet.org.nz",
+      "protocol": "GeoJSON / CAP XML",
+      "auth": "none",
+      "licence": "CC-BY 3.0 NZ",
+      "requests": {
+        "quakes": "/quake?MMI=3",
+        "cap_feed": "/cap/1.2/GPA1.0/feed/atom1.0/quake",
+        "intensity": "/intensity?type=measured (or type=reported)",
+        "strong_motion": "/intensity/strong/processed/{publicID}",
+        "volcano": "/volcano/val"
+      },
+      "verified": true,
+      "gotcha": "Quake records include quality='deleted' retractions inline in the feed — filter them out. The old FITS API is decommissioned; time-series data now lives on Tilde (see geonet_tilde).",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "geonet_tilde": {
+      "name": "GeoNet Tilde — Wellington Harbour tsunami gauge, DART buoys, GNSS",
+      "why": "Sea level in Wellington Harbour (station WLGT, in the CBD) at 15-second cadence. The water-height-detided series has the astronomical tide already removed, so thresholding the residual IS a tsunami / storm-surge detector — no harmonic modelling needed. The dart domain adds 12 deep-ocean buoys spanning the Hikurangi-Kermadec arc (an hour of distant-source lead time), and gnss daily displacement at WGTN shows slow-slip transients.",
+      "base_url": "https://tilde.geonet.org.nz/v4",
+      "protocol": "JSON (CSV via Accept header)",
+      "auth": "none",
+      "licence": "CC-BY 3.0 NZ",
+      "requests": {
+        "wellington_gauge": "/data/coastal/WLGT/water-height-detided/40/15s/nil/latest/6h",
+        "dart_example": "/data/dart/NZB/water-height-detided/43/15m/nil/latest/1d",
+        "discovery": "/dataSummary/coastal — every station with coordinates"
+      },
+      "verified": true,
+      "gotcha": "DART sensor codes rotate on every buoy redeployment — read dataSummary and pick the code with the newest latestRecord, never hardcode. NZA (offshore Wellington) was stale at verification; use NZB/NZC. Cross-check gauge readings against UNESCO IOC (ioc-sealevelmonitoring.org, station code wlgt, 1-minute) — NZ stations there are keyed country='NWZ'.",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "gns_fault_avoidance_zones": {
+      "name": "GNS NZ Active Fault Datasets (fault avoidance zones, slip rates)",
+      "why": "Planning-grade fault data far richer than the 1:250k traces in this catalogue's active-faults: recurrence interval, slip rate, last event, single-event displacement, high-resolution traces, Fault Avoidance Zones and Fault Awareness Areas. Layer 7 (avoidance zones) returned 56 features over the Wellington bbox — Wellington, Ohariu, Moonshine, Shepherds Gully, Terawhiti and Whitemans Valley faults. 'Is this address in a fault avoidance zone' mirrors how councils regulate consents.",
+      "endpoint": "https://gis.gns.cri.nz/server/rest/services/Active_Faults/NZActiveFaultDatasets/MapServer",
+      "layer": 7,
+      "auth": "none",
+      "verified": true,
+      "gotcha": "On the same server, the Landslides, LandslideResponse and NZAFD folders are empty — live content is under Active_Faults and EILD.",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "gns_eild": {
+      "name": "GNS EILD — earthquake-induced landslide probability",
+      "why": "Coseismic landslide probability rasters at 100/250/500/1000-year PGA return periods: after a quake, which slopes are likely to fail. The cascading-hazard dimension the catalogue's static landslide layers do not model. Same folder also holds the NZ Landslide Dam Database (outburst-flood secondary hazard).",
+      "endpoint": "https://gis.gns.cri.nz/server/rest/services/EILD/EILD_V2_Map/MapServer",
+      "auth": "none",
+      "verified": true,
+      "gotcha": "Raster layers — use /export for images and /identify for per-point values. The 32 m and 256 m rasters return NoData at the Wellington CBD; the 512 m layer has coverage. Probe multiple resolutions per point.",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "fenz_operational": {
+      "name": "FENZ live fires, permits and fire season status",
+      "why": "The service behind checkitsalright.nz: active vegetation fires (17 at verification), approved burn permits (2,597 — a fire-risk proxy), and fire-season status polygons. The companion JSON API resolves any point to its nearest fire-weather station and daily danger rating. FENZ also publishes eight years of national incident CSVs (CC-BY 4.0) on data.govt.nz for demand baselines.",
+      "endpoint": "https://utility.arcgis.com/usrsvcs/servers/b381ba9bdd4046c2b71a6b1a1e39da78/rest/services/FENZ/MapServer",
+      "fire_danger_api": "https://www.checkitsalright.nz/api/v1/station/{longitude}/{latitude}",
+      "auth": "none",
+      "verified": true,
+      "gotcha": "fireandemergency.nz/incidents is Incapsula-blocked to scripts — this ArcGIS service is the working route. Fire-danger risk-index payloads were empty in winter; shape unverified until fire season.",
+      "found_via": "hackathon research sweep, verified 2026-08-04"
+    },
+    "metlink_gtfs": {
+      "name": "Metlink public transport (GTFS + realtime)",
+      "why": "The complete bus/train/ferry network graph — routes, stops, timetables, shapes — as one keyless zip, refreshed roughly weekly. The offline evacuation-routing backbone. Realtime vehicle positions, trip updates and service alerts exist on the API host with a free self-service key.",
+      "base_url": "https://static.opendata.metlink.org.nz/v1/gtfs/full.zip",
+      "protocol": "GTFS zip",
+      "auth": "none for static GTFS; realtime (api.opendata.metlink.org.nz/v1/gtfs-rt/*) needs a free key from opendata.metlink.org.nz — register before the event",
+      "verified": true,
+      "found_via": "hackathon research sweep, verified 2026-08-04"
     }
   }
 }
